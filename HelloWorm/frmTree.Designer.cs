@@ -28,328 +28,344 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmTree));
-            listView1 = new ListView();
-            columnHeader2 = new ColumnHeader();
-            columnHeader1 = new ColumnHeader();
-            toolStrip1 = new ToolStrip();
-            tsbReload = new ToolStripButton();
-            toolStripSeparator1 = new ToolStripSeparator();
-            tsbSpike = new ToolStripButton();
-            toolStripSeparator4 = new ToolStripSeparator();
-            tsbStartProcess = new ToolStripDropDownButton();
-            mnuStartProcessDoUntil = new ToolStripMenuItem();
-            mnuStartProcessAddition = new ToolStripMenuItem();
-            sequentialToolStripMenuItem = new ToolStripMenuItem();
-            dynamicToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem2 = new ToolStripMenuItem();
-            dynamicMultiplicationToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem3 = new ToolStripMenuItem();
-            lessThanToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem1 = new ToolStripSeparator();
-            setTimerIntervalToolStripMenuItem = new ToolStripMenuItem();
-            tsbStopProcess = new ToolStripButton();
-            toolStripSeparator3 = new ToolStripSeparator();
-            tsbCheckAll = new ToolStripButton();
-            tsbCheckSelected = new ToolStripButton();
-            tstbFilter = new ToolStripTextBox();
-            toolStripSeparator2 = new ToolStripSeparator();
-            tsbFocusChecked = new ToolStripButton();
-            tsbFocusReflexArc = new ToolStripButton();
-            tsbHideSelectedTags = new ToolStripDropDownButton();
-            hideSelectedTagsToolStripMenuItem = new ToolStripMenuItem();
-            mnuHideLogicGatesInterneuronsTags = new ToolStripMenuItem();
-            tsbCopyIds = new ToolStripButton();
-            timer1 = new System.Windows.Forms.Timer(components);
-            subtractionToolStripMenuItem = new ToolStripMenuItem();
-            mnuSubtractionDynamic = new ToolStripMenuItem();
-            toolStrip1.SuspendLayout();
-            SuspendLayout();
+            this.listView1 = new ListView();
+            this.columnHeader2 = new ColumnHeader();
+            this.columnHeader1 = new ColumnHeader();
+            this.toolStrip1 = new ToolStrip();
+            this.tsbReload = new ToolStripButton();
+            this.toolStripSeparator1 = new ToolStripSeparator();
+            this.tsbSpike = new ToolStripButton();
+            this.toolStripSeparator4 = new ToolStripSeparator();
+            this.tsbStartProcess = new ToolStripDropDownButton();
+            this.mnuStartProcessDoUntil = new ToolStripMenuItem();
+            this.mnuStartProcessAddition = new ToolStripMenuItem();
+            this.sequentialToolStripMenuItem = new ToolStripMenuItem();
+            this.dynamicToolStripMenuItem = new ToolStripMenuItem();
+            this.subtractionToolStripMenuItem = new ToolStripMenuItem();
+            this.mnuSubtractionDynamic = new ToolStripMenuItem();
+            this.toolStripMenuItem2 = new ToolStripMenuItem();
+            this.dynamicMultiplicationToolStripMenuItem = new ToolStripMenuItem();
+            this.toolStripMenuItem3 = new ToolStripMenuItem();
+            this.comparatorToolStripMenuItem = new ToolStripMenuItem();
+            this.toolStripMenuItem4 = new ToolStripMenuItem();
+            this.dynamicDivisionToolStripMenuItem1 = new ToolStripMenuItem();
+            this.toolStripMenuItem1 = new ToolStripSeparator();
+            this.setTimerIntervalToolStripMenuItem = new ToolStripMenuItem();
+            this.tsbStopProcess = new ToolStripButton();
+            this.toolStripSeparator3 = new ToolStripSeparator();
+            this.tsbCheckAll = new ToolStripButton();
+            this.tsbCheckSelected = new ToolStripButton();
+            this.tstbFilter = new ToolStripTextBox();
+            this.toolStripSeparator2 = new ToolStripSeparator();
+            this.tsbFocusChecked = new ToolStripButton();
+            this.tsbFocusReflexArc = new ToolStripButton();
+            this.tsbHideSelectedTags = new ToolStripDropDownButton();
+            this.hideSelectedTagsToolStripMenuItem = new ToolStripMenuItem();
+            this.mnuHideLogicGatesInterneuronsTags = new ToolStripMenuItem();
+            this.tsbCopyIds = new ToolStripButton();
+            this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.toolStrip1.SuspendLayout();
+            this.SuspendLayout();
             // 
             // listView1
             // 
-            listView1.CheckBoxes = true;
-            listView1.Columns.AddRange(new ColumnHeader[] { columnHeader2, columnHeader1 });
-            listView1.Dock = DockStyle.Fill;
-            listView1.FullRowSelect = true;
-            listView1.Location = new Point(0, 25);
-            listView1.Name = "listView1";
-            listView1.Size = new Size(800, 425);
-            listView1.TabIndex = 2;
-            listView1.UseCompatibleStateImageBehavior = false;
-            listView1.View = View.Details;
-            listView1.SelectedIndexChanged += listView1_SelectedIndexChanged;
-            listView1.KeyDown += listView1_KeyDown;
-            listView1.KeyPress += listView1_KeyPress;
+            this.listView1.CheckBoxes = true;
+            this.listView1.Columns.AddRange(new ColumnHeader[] { this.columnHeader2, this.columnHeader1 });
+            this.listView1.Dock = DockStyle.Fill;
+            this.listView1.FullRowSelect = true;
+            this.listView1.Location = new Point(0, 25);
+            this.listView1.Name = "listView1";
+            this.listView1.Size = new Size(800, 425);
+            this.listView1.TabIndex = 2;
+            this.listView1.UseCompatibleStateImageBehavior = false;
+            this.listView1.View = View.Details;
+            this.listView1.SelectedIndexChanged += this.listView1_SelectedIndexChanged;
+            this.listView1.KeyDown += this.listView1_KeyDown;
+            this.listView1.KeyPress += this.listView1_KeyPress;
             // 
             // columnHeader2
             // 
-            columnHeader2.Text = "Tag";
-            columnHeader2.Width = 600;
+            this.columnHeader2.Text = "Tag";
+            this.columnHeader2.Width = 600;
             // 
             // columnHeader1
             // 
-            columnHeader1.Text = "ID";
-            columnHeader1.Width = 300;
+            this.columnHeader1.Text = "ID";
+            this.columnHeader1.Width = 300;
             // 
             // toolStrip1
             // 
-            toolStrip1.GripStyle = ToolStripGripStyle.Hidden;
-            toolStrip1.Items.AddRange(new ToolStripItem[] { tsbReload, toolStripSeparator1, tsbSpike, toolStripSeparator4, tsbStartProcess, tsbStopProcess, toolStripSeparator3, tsbCheckAll, tsbCheckSelected, tstbFilter, toolStripSeparator2, tsbFocusChecked, tsbFocusReflexArc, tsbHideSelectedTags, tsbCopyIds });
-            toolStrip1.Location = new Point(0, 0);
-            toolStrip1.Name = "toolStrip1";
-            toolStrip1.Size = new Size(800, 25);
-            toolStrip1.TabIndex = 3;
-            toolStrip1.Text = "toolStrip1";
+            this.toolStrip1.GripStyle = ToolStripGripStyle.Hidden;
+            this.toolStrip1.Items.AddRange(new ToolStripItem[] { this.tsbReload, this.toolStripSeparator1, this.tsbSpike, this.toolStripSeparator4, this.tsbStartProcess, this.tsbStopProcess, this.toolStripSeparator3, this.tsbCheckAll, this.tsbCheckSelected, this.tstbFilter, this.toolStripSeparator2, this.tsbFocusChecked, this.tsbFocusReflexArc, this.tsbHideSelectedTags, this.tsbCopyIds });
+            this.toolStrip1.Location = new Point(0, 0);
+            this.toolStrip1.Name = "toolStrip1";
+            this.toolStrip1.Size = new Size(800, 25);
+            this.toolStrip1.TabIndex = 3;
+            this.toolStrip1.Text = "toolStrip1";
             // 
             // tsbReload
             // 
-            tsbReload.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbReload.Image = (Image)resources.GetObject("tsbReload.Image");
-            tsbReload.ImageTransparentColor = Color.Magenta;
-            tsbReload.Name = "tsbReload";
-            tsbReload.Size = new Size(23, 22);
-            tsbReload.Text = "toolStripButton1";
-            tsbReload.ToolTipText = "Reload";
-            tsbReload.Click += tsbReload_Click;
+            this.tsbReload.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            this.tsbReload.Image = (Image)resources.GetObject("tsbReload.Image");
+            this.tsbReload.ImageTransparentColor = Color.Magenta;
+            this.tsbReload.Name = "tsbReload";
+            this.tsbReload.Size = new Size(23, 22);
+            this.tsbReload.Text = "toolStripButton1";
+            this.tsbReload.ToolTipText = "Reload";
+            this.tsbReload.Click += this.tsbReload_Click;
             // 
             // toolStripSeparator1
             // 
-            toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new Size(6, 25);
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new Size(6, 25);
             // 
             // tsbSpike
             // 
-            tsbSpike.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbSpike.Image = (Image)resources.GetObject("tsbSpike.Image");
-            tsbSpike.ImageTransparentColor = Color.Magenta;
-            tsbSpike.Name = "tsbSpike";
-            tsbSpike.Size = new Size(23, 22);
-            tsbSpike.Text = "Spike";
-            tsbSpike.Click += tsbSpike_Click;
+            this.tsbSpike.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            this.tsbSpike.Image = (Image)resources.GetObject("tsbSpike.Image");
+            this.tsbSpike.ImageTransparentColor = Color.Magenta;
+            this.tsbSpike.Name = "tsbSpike";
+            this.tsbSpike.Size = new Size(23, 22);
+            this.tsbSpike.Text = "Spike";
+            this.tsbSpike.Click += this.tsbSpike_Click;
             // 
             // toolStripSeparator4
             // 
-            toolStripSeparator4.Name = "toolStripSeparator4";
-            toolStripSeparator4.Size = new Size(6, 25);
+            this.toolStripSeparator4.Name = "toolStripSeparator4";
+            this.toolStripSeparator4.Size = new Size(6, 25);
             // 
             // tsbStartProcess
             // 
-            tsbStartProcess.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbStartProcess.DropDownItems.AddRange(new ToolStripItem[] { mnuStartProcessDoUntil, mnuStartProcessAddition, subtractionToolStripMenuItem, toolStripMenuItem2, toolStripMenuItem3, toolStripMenuItem1, setTimerIntervalToolStripMenuItem });
-            tsbStartProcess.Image = (Image)resources.GetObject("tsbStartProcess.Image");
-            tsbStartProcess.ImageTransparentColor = Color.Magenta;
-            tsbStartProcess.Name = "tsbStartProcess";
-            tsbStartProcess.Size = new Size(29, 22);
-            tsbStartProcess.Text = "Start Process";
-            tsbStartProcess.ToolTipText = "Start Process";
+            this.tsbStartProcess.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            this.tsbStartProcess.DropDownItems.AddRange(new ToolStripItem[] { this.mnuStartProcessDoUntil, this.mnuStartProcessAddition, this.subtractionToolStripMenuItem, this.toolStripMenuItem2, this.toolStripMenuItem3, this.toolStripMenuItem4, this.toolStripMenuItem1, this.setTimerIntervalToolStripMenuItem });
+            this.tsbStartProcess.Image = (Image)resources.GetObject("tsbStartProcess.Image");
+            this.tsbStartProcess.ImageTransparentColor = Color.Magenta;
+            this.tsbStartProcess.Name = "tsbStartProcess";
+            this.tsbStartProcess.Size = new Size(29, 22);
+            this.tsbStartProcess.Text = "Start Process";
+            this.tsbStartProcess.ToolTipText = "Start Process";
             // 
             // mnuStartProcessDoUntil
             // 
-            mnuStartProcessDoUntil.Name = "mnuStartProcessDoUntil";
-            mnuStartProcessDoUntil.Size = new Size(180, 22);
-            mnuStartProcessDoUntil.Text = "Do Until...";
-            mnuStartProcessDoUntil.Click += mnuStartProcessDoUntil_Click;
+            this.mnuStartProcessDoUntil.Name = "mnuStartProcessDoUntil";
+            this.mnuStartProcessDoUntil.Size = new Size(180, 22);
+            this.mnuStartProcessDoUntil.Text = "Do Until...";
+            this.mnuStartProcessDoUntil.Click += this.mnuStartProcessDoUntil_Click;
             // 
             // mnuStartProcessAddition
             // 
-            mnuStartProcessAddition.DropDownItems.AddRange(new ToolStripItem[] { sequentialToolStripMenuItem, dynamicToolStripMenuItem });
-            mnuStartProcessAddition.Name = "mnuStartProcessAddition";
-            mnuStartProcessAddition.Size = new Size(180, 22);
-            mnuStartProcessAddition.Text = "Addition";
+            this.mnuStartProcessAddition.DropDownItems.AddRange(new ToolStripItem[] { this.sequentialToolStripMenuItem, this.dynamicToolStripMenuItem });
+            this.mnuStartProcessAddition.Name = "mnuStartProcessAddition";
+            this.mnuStartProcessAddition.Size = new Size(180, 22);
+            this.mnuStartProcessAddition.Text = "Addition";
             // 
             // sequentialToolStripMenuItem
             // 
-            sequentialToolStripMenuItem.Name = "sequentialToolStripMenuItem";
-            sequentialToolStripMenuItem.Size = new Size(180, 22);
-            sequentialToolStripMenuItem.Text = "Sequential";
-            sequentialToolStripMenuItem.Click += mnuStartProcessAddition_Click;
+            this.sequentialToolStripMenuItem.Name = "sequentialToolStripMenuItem";
+            this.sequentialToolStripMenuItem.Size = new Size(129, 22);
+            this.sequentialToolStripMenuItem.Text = "Sequential";
+            this.sequentialToolStripMenuItem.Click += this.mnuStartProcessAddition_Click;
             // 
             // dynamicToolStripMenuItem
             // 
-            dynamicToolStripMenuItem.Name = "dynamicToolStripMenuItem";
-            dynamicToolStripMenuItem.Size = new Size(180, 22);
-            dynamicToolStripMenuItem.Text = "Dynamic";
-            dynamicToolStripMenuItem.Click += dynamicToolStripMenuItem_Click;
-            // 
-            // toolStripMenuItem2
-            // 
-            toolStripMenuItem2.DropDownItems.AddRange(new ToolStripItem[] { dynamicMultiplicationToolStripMenuItem });
-            toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(180, 22);
-            toolStripMenuItem2.Text = "Multiplication";
-            // 
-            // dynamicMultiplicationToolStripMenuItem
-            // 
-            dynamicMultiplicationToolStripMenuItem.Name = "dynamicMultiplicationToolStripMenuItem";
-            dynamicMultiplicationToolStripMenuItem.Size = new Size(121, 22);
-            dynamicMultiplicationToolStripMenuItem.Text = "Dynamic";
-            dynamicMultiplicationToolStripMenuItem.Click += dynamicMultiplicationToolStripMenuItem_Click;
-            // 
-            // toolStripMenuItem3
-            // 
-            toolStripMenuItem3.DropDownItems.AddRange(new ToolStripItem[] { lessThanToolStripMenuItem });
-            toolStripMenuItem3.Name = "toolStripMenuItem3";
-            toolStripMenuItem3.Size = new Size(180, 22);
-            toolStripMenuItem3.Text = "Comparison";
-            // 
-            // lessThanToolStripMenuItem
-            // 
-            lessThanToolStripMenuItem.Name = "lessThanToolStripMenuItem";
-            lessThanToolStripMenuItem.Size = new Size(122, 22);
-            lessThanToolStripMenuItem.Text = "LessThan";
-            lessThanToolStripMenuItem.Click += lessThanToolStripMenuItem_Click;
-            // 
-            // toolStripMenuItem1
-            // 
-            toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(177, 6);
-            // 
-            // setTimerIntervalToolStripMenuItem
-            // 
-            setTimerIntervalToolStripMenuItem.Name = "setTimerIntervalToolStripMenuItem";
-            setTimerIntervalToolStripMenuItem.Size = new Size(180, 22);
-            setTimerIntervalToolStripMenuItem.Text = "Set timer interval...";
-            setTimerIntervalToolStripMenuItem.Click += setTimerIntervalToolStripMenuItem_Click;
-            // 
-            // tsbStopProcess
-            // 
-            tsbStopProcess.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbStopProcess.Image = (Image)resources.GetObject("tsbStopProcess.Image");
-            tsbStopProcess.ImageTransparentColor = Color.Magenta;
-            tsbStopProcess.Name = "tsbStopProcess";
-            tsbStopProcess.Size = new Size(23, 22);
-            tsbStopProcess.Text = "Stop Process";
-            tsbStopProcess.ToolTipText = "Stop Process";
-            tsbStopProcess.Click += tsbStopProcess_Click;
-            // 
-            // toolStripSeparator3
-            // 
-            toolStripSeparator3.Name = "toolStripSeparator3";
-            toolStripSeparator3.Size = new Size(6, 25);
-            // 
-            // tsbCheckAll
-            // 
-            tsbCheckAll.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbCheckAll.Image = (Image)resources.GetObject("tsbCheckAll.Image");
-            tsbCheckAll.ImageTransparentColor = Color.Magenta;
-            tsbCheckAll.Name = "tsbCheckAll";
-            tsbCheckAll.Size = new Size(23, 22);
-            tsbCheckAll.Text = "toolStripButton1";
-            tsbCheckAll.ToolTipText = "Check/Uncheck All";
-            tsbCheckAll.Click += tsbCheckAll_Click;
-            // 
-            // tsbCheckSelected
-            // 
-            tsbCheckSelected.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbCheckSelected.Image = (Image)resources.GetObject("tsbCheckSelected.Image");
-            tsbCheckSelected.ImageTransparentColor = Color.Magenta;
-            tsbCheckSelected.Name = "tsbCheckSelected";
-            tsbCheckSelected.Size = new Size(23, 22);
-            tsbCheckSelected.Text = "toolStripButton1";
-            tsbCheckSelected.ToolTipText = "Check/Uncheck Selected";
-            tsbCheckSelected.Click += tsbCheckSelected_Click;
-            // 
-            // tstbFilter
-            // 
-            tstbFilter.Name = "tstbFilter";
-            tstbFilter.Size = new Size(100, 25);
-            tstbFilter.TextChanged += tstbFilter_TextChanged;
-            // 
-            // toolStripSeparator2
-            // 
-            toolStripSeparator2.Name = "toolStripSeparator2";
-            toolStripSeparator2.Size = new Size(6, 25);
-            // 
-            // tsbFocusChecked
-            // 
-            tsbFocusChecked.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbFocusChecked.Image = (Image)resources.GetObject("tsbFocusChecked.Image");
-            tsbFocusChecked.ImageTransparentColor = Color.Magenta;
-            tsbFocusChecked.Name = "tsbFocusChecked";
-            tsbFocusChecked.Size = new Size(23, 22);
-            tsbFocusChecked.Text = "Focus Checked";
-            tsbFocusChecked.Click += tsbFocusChecked_Click;
-            // 
-            // tsbFocusReflexArc
-            // 
-            tsbFocusReflexArc.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbFocusReflexArc.Image = (Image)resources.GetObject("tsbFocusReflexArc.Image");
-            tsbFocusReflexArc.ImageTransparentColor = Color.Magenta;
-            tsbFocusReflexArc.Name = "tsbFocusReflexArc";
-            tsbFocusReflexArc.Size = new Size(23, 22);
-            tsbFocusReflexArc.Text = "toolStripButton1";
-            tsbFocusReflexArc.ToolTipText = "Focus Reflex Arc in Graph";
-            tsbFocusReflexArc.Click += tsbFocusReflexArc_Click;
-            // 
-            // tsbHideSelectedTags
-            // 
-            tsbHideSelectedTags.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbHideSelectedTags.DropDownItems.AddRange(new ToolStripItem[] { hideSelectedTagsToolStripMenuItem, mnuHideLogicGatesInterneuronsTags });
-            tsbHideSelectedTags.Image = (Image)resources.GetObject("tsbHideSelectedTags.Image");
-            tsbHideSelectedTags.ImageTransparentColor = Color.Magenta;
-            tsbHideSelectedTags.Name = "tsbHideSelectedTags";
-            tsbHideSelectedTags.Size = new Size(29, 22);
-            tsbHideSelectedTags.Text = "toolStripButton1";
-            tsbHideSelectedTags.ToolTipText = "Hide Selected Tags in Graph";
-            // 
-            // hideSelectedTagsToolStripMenuItem
-            // 
-            hideSelectedTagsToolStripMenuItem.Name = "hideSelectedTagsToolStripMenuItem";
-            hideSelectedTagsToolStripMenuItem.Size = new Size(259, 22);
-            hideSelectedTagsToolStripMenuItem.Text = "Hide Selected Tags";
-            hideSelectedTagsToolStripMenuItem.Click += tsbHideSelectedTags_Click;
-            // 
-            // mnuHideLogicGatesInterneuronsTags
-            // 
-            mnuHideLogicGatesInterneuronsTags.Name = "mnuHideLogicGatesInterneuronsTags";
-            mnuHideLogicGatesInterneuronsTags.Size = new Size(259, 22);
-            mnuHideLogicGatesInterneuronsTags.Text = "Hide Logic Gates Interneurons Tags";
-            mnuHideLogicGatesInterneuronsTags.Click += mnuHideLogicGatesInterneuronsTags_Click;
-            // 
-            // tsbCopyIds
-            // 
-            tsbCopyIds.DisplayStyle = ToolStripItemDisplayStyle.Text;
-            tsbCopyIds.Image = (Image)resources.GetObject("tsbCopyIds.Image");
-            tsbCopyIds.ImageTransparentColor = Color.Magenta;
-            tsbCopyIds.Name = "tsbCopyIds";
-            tsbCopyIds.Size = new Size(58, 22);
-            tsbCopyIds.Text = "Copy IDs";
-            tsbCopyIds.Click += tsbCopyIds_Click;
-            // 
-            // timer1
-            // 
-            timer1.Tick += timer1_Tick;
+            this.dynamicToolStripMenuItem.Name = "dynamicToolStripMenuItem";
+            this.dynamicToolStripMenuItem.Size = new Size(129, 22);
+            this.dynamicToolStripMenuItem.Text = "Dynamic";
+            this.dynamicToolStripMenuItem.Click += this.dynamicToolStripMenuItem_Click;
             // 
             // subtractionToolStripMenuItem
             // 
-            subtractionToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { mnuSubtractionDynamic });
-            subtractionToolStripMenuItem.Name = "subtractionToolStripMenuItem";
-            subtractionToolStripMenuItem.Size = new Size(180, 22);
-            subtractionToolStripMenuItem.Text = "Subtraction";
+            this.subtractionToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { this.mnuSubtractionDynamic });
+            this.subtractionToolStripMenuItem.Name = "subtractionToolStripMenuItem";
+            this.subtractionToolStripMenuItem.Size = new Size(180, 22);
+            this.subtractionToolStripMenuItem.Text = "Subtraction";
             // 
             // mnuSubtractionDynamic
             // 
-            mnuSubtractionDynamic.Name = "mnuSubtractionDynamic";
-            mnuSubtractionDynamic.Size = new Size(180, 22);
-            mnuSubtractionDynamic.Text = "Dynamic";
-            mnuSubtractionDynamic.Click += mnuSubtractionDynamic_Click;
+            this.mnuSubtractionDynamic.Name = "mnuSubtractionDynamic";
+            this.mnuSubtractionDynamic.Size = new Size(121, 22);
+            this.mnuSubtractionDynamic.Text = "Dynamic";
+            this.mnuSubtractionDynamic.Click += this.mnuSubtractionDynamic_Click;
+            // 
+            // toolStripMenuItem2
+            // 
+            this.toolStripMenuItem2.DropDownItems.AddRange(new ToolStripItem[] { this.dynamicMultiplicationToolStripMenuItem });
+            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
+            this.toolStripMenuItem2.Size = new Size(180, 22);
+            this.toolStripMenuItem2.Text = "Multiplication";
+            // 
+            // dynamicMultiplicationToolStripMenuItem
+            // 
+            this.dynamicMultiplicationToolStripMenuItem.Name = "dynamicMultiplicationToolStripMenuItem";
+            this.dynamicMultiplicationToolStripMenuItem.Size = new Size(180, 22);
+            this.dynamicMultiplicationToolStripMenuItem.Text = "Dynamic";
+            this.dynamicMultiplicationToolStripMenuItem.Click += this.dynamicMultiplicationToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem3
+            // 
+            this.toolStripMenuItem3.DropDownItems.AddRange(new ToolStripItem[] { this.comparatorToolStripMenuItem });
+            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
+            this.toolStripMenuItem3.Size = new Size(180, 22);
+            this.toolStripMenuItem3.Text = "Comparison";
+            // 
+            // comparatorToolStripMenuItem
+            // 
+            this.comparatorToolStripMenuItem.Name = "comparatorToolStripMenuItem";
+            this.comparatorToolStripMenuItem.Size = new Size(180, 22);
+            this.comparatorToolStripMenuItem.Text = "Dynamic";
+            this.comparatorToolStripMenuItem.Click += this.comparatorToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem4
+            // 
+            this.toolStripMenuItem4.DropDownItems.AddRange(new ToolStripItem[] { this.dynamicDivisionToolStripMenuItem1 });
+            this.toolStripMenuItem4.Name = "toolStripMenuItem4";
+            this.toolStripMenuItem4.Size = new Size(180, 22);
+            this.toolStripMenuItem4.Text = "Division";
+            // 
+            // dynamicDivisionToolStripMenuItem1
+            // 
+            this.dynamicDivisionToolStripMenuItem1.Name = "dynamicDivisionToolStripMenuItem1";
+            this.dynamicDivisionToolStripMenuItem1.Size = new Size(121, 22);
+            this.dynamicDivisionToolStripMenuItem1.Text = "Dynamic";
+            this.dynamicDivisionToolStripMenuItem1.Click += this.dynamicDivisionToolStripMenuItem1_Click;
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new Size(177, 6);
+            // 
+            // setTimerIntervalToolStripMenuItem
+            // 
+            this.setTimerIntervalToolStripMenuItem.Name = "setTimerIntervalToolStripMenuItem";
+            this.setTimerIntervalToolStripMenuItem.Size = new Size(180, 22);
+            this.setTimerIntervalToolStripMenuItem.Text = "Set timer interval...";
+            this.setTimerIntervalToolStripMenuItem.Click += this.setTimerIntervalToolStripMenuItem_Click;
+            // 
+            // tsbStopProcess
+            // 
+            this.tsbStopProcess.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            this.tsbStopProcess.Image = (Image)resources.GetObject("tsbStopProcess.Image");
+            this.tsbStopProcess.ImageTransparentColor = Color.Magenta;
+            this.tsbStopProcess.Name = "tsbStopProcess";
+            this.tsbStopProcess.Size = new Size(23, 22);
+            this.tsbStopProcess.Text = "Stop Process";
+            this.tsbStopProcess.ToolTipText = "Stop Process";
+            this.tsbStopProcess.Click += this.tsbStopProcess_Click;
+            // 
+            // toolStripSeparator3
+            // 
+            this.toolStripSeparator3.Name = "toolStripSeparator3";
+            this.toolStripSeparator3.Size = new Size(6, 25);
+            // 
+            // tsbCheckAll
+            // 
+            this.tsbCheckAll.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            this.tsbCheckAll.Image = (Image)resources.GetObject("tsbCheckAll.Image");
+            this.tsbCheckAll.ImageTransparentColor = Color.Magenta;
+            this.tsbCheckAll.Name = "tsbCheckAll";
+            this.tsbCheckAll.Size = new Size(23, 22);
+            this.tsbCheckAll.Text = "toolStripButton1";
+            this.tsbCheckAll.ToolTipText = "Check/Uncheck All";
+            this.tsbCheckAll.Click += this.tsbCheckAll_Click;
+            // 
+            // tsbCheckSelected
+            // 
+            this.tsbCheckSelected.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            this.tsbCheckSelected.Image = (Image)resources.GetObject("tsbCheckSelected.Image");
+            this.tsbCheckSelected.ImageTransparentColor = Color.Magenta;
+            this.tsbCheckSelected.Name = "tsbCheckSelected";
+            this.tsbCheckSelected.Size = new Size(23, 22);
+            this.tsbCheckSelected.Text = "toolStripButton1";
+            this.tsbCheckSelected.ToolTipText = "Check/Uncheck Selected";
+            this.tsbCheckSelected.Click += this.tsbCheckSelected_Click;
+            // 
+            // tstbFilter
+            // 
+            this.tstbFilter.Name = "tstbFilter";
+            this.tstbFilter.Size = new Size(100, 25);
+            this.tstbFilter.TextChanged += this.tstbFilter_TextChanged;
+            // 
+            // toolStripSeparator2
+            // 
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new Size(6, 25);
+            // 
+            // tsbFocusChecked
+            // 
+            this.tsbFocusChecked.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            this.tsbFocusChecked.Image = (Image)resources.GetObject("tsbFocusChecked.Image");
+            this.tsbFocusChecked.ImageTransparentColor = Color.Magenta;
+            this.tsbFocusChecked.Name = "tsbFocusChecked";
+            this.tsbFocusChecked.Size = new Size(23, 22);
+            this.tsbFocusChecked.Text = "Focus Checked";
+            this.tsbFocusChecked.Click += this.tsbFocusChecked_Click;
+            // 
+            // tsbFocusReflexArc
+            // 
+            this.tsbFocusReflexArc.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            this.tsbFocusReflexArc.Image = (Image)resources.GetObject("tsbFocusReflexArc.Image");
+            this.tsbFocusReflexArc.ImageTransparentColor = Color.Magenta;
+            this.tsbFocusReflexArc.Name = "tsbFocusReflexArc";
+            this.tsbFocusReflexArc.Size = new Size(23, 22);
+            this.tsbFocusReflexArc.Text = "toolStripButton1";
+            this.tsbFocusReflexArc.ToolTipText = "Focus Reflex Arc in Graph";
+            this.tsbFocusReflexArc.Click += this.tsbFocusReflexArc_Click;
+            // 
+            // tsbHideSelectedTags
+            // 
+            this.tsbHideSelectedTags.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            this.tsbHideSelectedTags.DropDownItems.AddRange(new ToolStripItem[] { this.hideSelectedTagsToolStripMenuItem, this.mnuHideLogicGatesInterneuronsTags });
+            this.tsbHideSelectedTags.Image = (Image)resources.GetObject("tsbHideSelectedTags.Image");
+            this.tsbHideSelectedTags.ImageTransparentColor = Color.Magenta;
+            this.tsbHideSelectedTags.Name = "tsbHideSelectedTags";
+            this.tsbHideSelectedTags.Size = new Size(29, 22);
+            this.tsbHideSelectedTags.Text = "toolStripButton1";
+            this.tsbHideSelectedTags.ToolTipText = "Hide Selected Tags in Graph";
+            // 
+            // hideSelectedTagsToolStripMenuItem
+            // 
+            this.hideSelectedTagsToolStripMenuItem.Name = "hideSelectedTagsToolStripMenuItem";
+            this.hideSelectedTagsToolStripMenuItem.Size = new Size(259, 22);
+            this.hideSelectedTagsToolStripMenuItem.Text = "Hide Selected Tags";
+            this.hideSelectedTagsToolStripMenuItem.Click += this.tsbHideSelectedTags_Click;
+            // 
+            // mnuHideLogicGatesInterneuronsTags
+            // 
+            this.mnuHideLogicGatesInterneuronsTags.Name = "mnuHideLogicGatesInterneuronsTags";
+            this.mnuHideLogicGatesInterneuronsTags.Size = new Size(259, 22);
+            this.mnuHideLogicGatesInterneuronsTags.Text = "Hide Logic Gates Interneurons Tags";
+            this.mnuHideLogicGatesInterneuronsTags.Click += this.mnuHideLogicGatesInterneuronsTags_Click;
+            // 
+            // tsbCopyIds
+            // 
+            this.tsbCopyIds.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            this.tsbCopyIds.Image = (Image)resources.GetObject("tsbCopyIds.Image");
+            this.tsbCopyIds.ImageTransparentColor = Color.Magenta;
+            this.tsbCopyIds.Name = "tsbCopyIds";
+            this.tsbCopyIds.Size = new Size(58, 22);
+            this.tsbCopyIds.Text = "Copy IDs";
+            this.tsbCopyIds.Click += this.tsbCopyIds_Click;
+            // 
+            // timer1
+            // 
+            this.timer1.Tick += this.timer1_Tick;
             // 
             // frmTree
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(listView1);
-            Controls.Add(toolStrip1);
-            Name = "frmTree";
-            Text = "Tree";
-            Load += frmTree_Load;
-            toolStrip1.ResumeLayout(false);
-            toolStrip1.PerformLayout();
-            ResumeLayout(false);
-            PerformLayout();
+            this.AutoScaleDimensions = new SizeF(7F, 15F);
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.ClientSize = new Size(800, 450);
+            this.Controls.Add(this.listView1);
+            this.Controls.Add(this.toolStrip1);
+            this.Name = "frmTree";
+            this.Text = "Tree";
+            this.Load += this.frmTree_Load;
+            this.toolStrip1.ResumeLayout(false);
+            this.toolStrip1.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
         }
 
         #endregion
@@ -384,9 +400,11 @@
         private ToolStripMenuItem toolStripMenuItem2;
         private ToolStripMenuItem dynamicMultiplicationToolStripMenuItem;
         private ToolStripMenuItem toolStripMenuItem3;
-        private ToolStripMenuItem lessThanToolStripMenuItem;
+        private ToolStripMenuItem comparatorToolStripMenuItem;
         private System.Windows.Forms.Timer timer1;
         private ToolStripMenuItem subtractionToolStripMenuItem;
         private ToolStripMenuItem mnuSubtractionDynamic;
+        private ToolStripMenuItem toolStripMenuItem4;
+        private ToolStripMenuItem dynamicDivisionToolStripMenuItem1;
     }
 }

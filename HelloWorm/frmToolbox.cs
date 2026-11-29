@@ -242,9 +242,36 @@ namespace ei8.Prototypes.HelloWorm
         {
             Network net = new();
 
+            string comparatorPrefix = nameof(Comparator) + 1;
+            string subtractorPrefix = nameof(Subtractor) + 1;
             if
             (
-                BinaryNeuronParameter.TryCreate(out var precedingBorrow) &&
+                Divider.TryCreate
+                (
+                    out var d,
+                    Divider.CreateDefaultParameters(),
+                    new(),
+                    parameterExpression: nameof(Divider) + 1
+                ) &&
+                BinaryNeuronParameter.TryCreate(out var comparand1, comparatorPrefix) &&
+                BinaryNeuronParameter.TryCreate(out var comparand2, comparatorPrefix) &&
+                BinaryNeuronParameter.TryCreate(out var areEqual, comparatorPrefix) &&
+                BinaryNeuronParameter.TryCreate(out var isLessThan, comparatorPrefix) &&
+                BinaryNeuronParameter.TryCreate(out var isGreaterThan, comparatorPrefix) &&
+                Comparator.TryCreate
+                (
+                    out var COMPARATOR___Comparand1__Comparand2,
+                    new(new(comparand1, comparand2), new(areEqual, isLessThan, isGreaterThan)),
+                    new(InterneuronTagInfo.CreateByCommonTagPrefix(comparatorPrefix, 2))
+                ) &&
+                Multiplier.TryCreate
+                (
+                    out var m,
+                    Multiplier.CreateDefaultParameters(),
+                    new(),
+                    parameterExpression: nameof(Multiplier) + 1
+                ) &&
+                BinaryNeuronParameter.TryCreate(out var precedingBorrow, subtractorPrefix) &&
                 Subtractor.TryCreate
                 (
                     out var s,
@@ -254,19 +281,14 @@ namespace ei8.Prototypes.HelloWorm
                         0
                     ),
                     new(),
-                    parameterExpression: nameof(Subtractor) + 1
-                ) &&
-                Divider.TryCreate
-                (
-                    out var d,
-                    Divider.CreateDefaultParameters(),
-                    new(),
-                    parameterExpression: nameof(Divider) + 1
+                    parameterExpression: subtractorPrefix
                 ) &&
                 DynamicDivider.TryCreate
                 (
                     out var dd,
                     d,
+                    COMPARATOR___Comparand1__Comparand2,
+                    m,
                     s,
                     nameof(DynamicDivider) + 1
                 )
