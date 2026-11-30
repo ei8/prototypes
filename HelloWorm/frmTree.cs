@@ -1365,7 +1365,7 @@ namespace ei8.Prototypes.HelloWorm
                                             string.Join
                                             (
                                                 string.Empty, 
-                                                dm.WorkingMemory.Quotient.Value.Items.Reverse().Select(s => s.Neuron.Tag[^1].ToString())
+                                                dm.WorkingMemory.Quotient.Value.Items.Select(s => s.Neuron.Tag[^1].ToString())
                                             )
                                         }"
                                 )
