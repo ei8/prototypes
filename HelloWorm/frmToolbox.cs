@@ -218,7 +218,7 @@ namespace ei8.Prototypes.HelloWorm
 
             if
             (
-                BinaryNeuronParameter.TryCreate(out var precedingBorrow) &&
+                BinaryNeuronParameter.TryCreate(out var precedingBorrow, nameof(Subtractor) + 1) &&
                 Subtractor.TryCreate
                 (
                     out var a,
@@ -680,7 +680,7 @@ namespace ei8.Prototypes.HelloWorm
             
             if 
             (
-                BinaryNeuronParameter.TryCreate(out var precedingCarryOver) &&
+                BinaryNeuronParameter.TryCreate(out var precedingCarryOver, nameof(Adder) + 1) &&
                 Adder.TryCreate
                 (
                     out var a, 
@@ -762,7 +762,7 @@ namespace ei8.Prototypes.HelloWorm
 
             if
             (
-                BinaryNeuronParameter.TryCreate(out var precedingCarryOver) &&
+                BinaryNeuronParameter.TryCreate(out var precedingCarryOver, nameof(Adder) + 1) &&
                 Adder.TryCreate
                 (
                     out var a,

@@ -56,7 +56,9 @@ namespace ei8.Prototypes.HelloWorm
 
             this.Operand1 = 
                 this.Operand2 = 
-                this.Result = null;
+                this.Result = 
+                this.Result2 =
+                null;
         }
 
         public override void Play()
@@ -68,19 +70,52 @@ namespace ei8.Prototypes.HelloWorm
             switch (this.Operation)
             {
                 case OperationValue.Addition:
-                    this.process = frmTree.CreateDynamicAddition
-                    (
-                        this.Spikable.Network,
-                        this.Operand1.Value,
-                        this.Operand2.Value,
-                        (p) =>
-                        {
-                            this.Stop();
+                    this.process = 
+                        frmTree.CreateDynamicAddition
+                        (
+                            this.Spikable.Network,
+                            this.Operand1.Value,
+                            this.Operand2.Value,
+                            (p) =>
+                            {
+                                this.Stop();
 
-                            var s = Addition.WorkingMemoryInfo.GetResultNeurons(p.WorkingMemory);
-                            this.Result = int.Parse(string.Join(string.Empty, s.Reverse().Select(s => s.Tag.Last())), System.Globalization.NumberStyles.BinaryNumber);
-                        }
-                    );
+                                var s = Addition.WorkingMemoryInfo.GetResultNeurons(p.WorkingMemory);
+                                this.Result = int.Parse(string.Join(string.Empty, s.Reverse().Select(s => s.Tag.Last())), System.Globalization.NumberStyles.BinaryNumber);
+                            }
+                        );
+                    break;
+                case OperationValue.Subtraction:
+                    this.process = 
+                        frmTree.CreateDynamicSubtraction
+                        (
+                            this.Spikable.Network,
+                            this.Operand1.Value,
+                            this.Operand2.Value,
+                            (p) =>
+                            {
+                                this.Stop();
+
+                                var s = Subtraction.WorkingMemoryInfo.GetResultNeurons(p.WorkingMemory);
+                                this.Result = int.Parse(string.Join(string.Empty, s.Reverse().Select(s => s.Tag.Last())), System.Globalization.NumberStyles.BinaryNumber);
+                            }
+                        );
+                    break;
+                case OperationValue.Multiplication:
+                    this.process =
+                        frmTree.CreateDynamicMultiplication
+                        (
+                            this.Spikable.Network,
+                            this.Operand1.Value,
+                            this.Operand2.Value,
+                            (dm) =>
+                            {
+                                this.Stop();
+
+                                var p = dm.WorkingMemory.Product.Value.Items.Select(c => c.Neuron);
+                                this.Result = int.Parse(string.Join(string.Empty, p.Reverse().Select(s => s.Tag.Last())), System.Globalization.NumberStyles.BinaryNumber);
+                            }
+                        );
                     break;
             }
 
@@ -185,6 +220,19 @@ namespace ei8.Prototypes.HelloWorm
         public required IComposite? Parent { get; set; }
 
         public int? Result
+        {
+            get;
+            set
+            {
+                if (field != value)
+                {
+                    field = value;
+                    this.OnPropertyChanged();
+                }
+            }
+        }
+
+        public int? Result2
         {
             get;
             set

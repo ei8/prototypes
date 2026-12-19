@@ -6,6 +6,7 @@ namespace ei8.Prototypes.HelloWorm
     public partial class frmCalculator : DockContent, IComponentForm<Calculator>
     {
         private BindingSource? resultBindingSource;
+        private BindingSource? result2BindingSource;
 
         public frmCalculator(ISelectionService selectionService)
         {
@@ -68,6 +69,10 @@ namespace ei8.Prototypes.HelloWorm
                     if (this.resultBindingSource != null)
                         this.Invoke(() => this.resultBindingSource.ResetBindings(false));
                     break;
+                case nameof(Calculator.Result2):
+                    if (this.result2BindingSource != null)
+                        this.Invoke(() => this.result2BindingSource.ResetBindings(false));
+                    break;
             }
         }
 
@@ -124,6 +129,19 @@ namespace ei8.Prototypes.HelloWorm
                         nameof(TextBox.Text),
                         this.resultBindingSource,
                         nameof(Calculator.Result),
+                        true,
+                        DataSourceUpdateMode.OnPropertyChanged
+                    );
+
+                    this.result2BindingSource = new()
+                    {
+                        DataSource = this.TypedComponent
+                    };
+                    this.txtResult2.DataBindings.Add
+                    (
+                        nameof(TextBox.Text),
+                        this.result2BindingSource,
+                        nameof(Calculator.Result2),
                         true,
                         DataSourceUpdateMode.OnPropertyChanged
                     );

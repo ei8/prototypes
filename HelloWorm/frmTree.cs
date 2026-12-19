@@ -530,21 +530,12 @@ namespace ei8.Prototypes.HelloWorm
         {
             if (this.spikable != null)
             {
-                
-                var addendString = InputBox.ShowDialog
-                (
-                    this,
-                    "Addends",
-                    "Enter two binary addends separated by a comma (,):",
-                    string.Empty
-                );
-
-                ArgumentOutOfRangeException.ThrowIfNotEqual(addendString.Count(c => c == ','), 1);
-                var addends = addendString.Split(',');
-                ArgumentOutOfRangeException.ThrowIfNotEqual(addends.Length, 2);
-                foreach (var addend in addends)
-                    foreach (var chunk16Bit in frmTree.ChunksUpto(addend, 16))
-                        int.Parse(chunk16Bit, System.Globalization.NumberStyles.BinaryNumber);
+                var addends =
+                    this.ShowOperandsDialog
+                    (
+                        "Addends",
+                        "Enter two binary addends separated by a comma (,):"
+                    );
 
                 this.StartProcess
                 (
@@ -688,152 +679,20 @@ namespace ei8.Prototypes.HelloWorm
         {
             if (this.spikable != null)
             {
-                this.spikable.Network.TryGetByTag("Adder1.Addend1 = 1", out var addend1_1);
-                this.spikable.Network.TryGetByTag("Adder1.Addend1 = 0", out var addend1_0);
-                this.spikable.Network.TryGetByTag("Adder1.Addend2 = 1", out var addend2_1);
-                this.spikable.Network.TryGetByTag("Adder1.Addend2 = 0", out var addend2_0);
-                this.spikable.Network.TryGetByTag("Adder1.Sum = 1", out var sum_1);
-                this.spikable.Network.TryGetByTag("Adder1.Sum = 0", out var sum_0);
-                this.spikable.Network.TryGetByTag("Adder1.CarryOver = 1", out var carryOver_1);
-                this.spikable.Network.TryGetByTag("Adder1.CarryOver = 0", out var carryOver_0);
-                this.spikable.Network.TryGetByTag("PrecedingCarryOver = 1", out var precedingCarryOver_1);
-                this.spikable.Network.TryGetByTag("PrecedingCarryOver = 0", out var precedingCarryOver_0);
-
-                this.spikable.Network.TryGetByTag("Multiplier.Multiplicand = 1", out var multiplicand_1);
-                this.spikable.Network.TryGetByTag("Multiplier.Multiplicand = 0", out var multiplicand_0);
-                this.spikable.Network.TryGetByTag("Multiplier.Multiplier = 1", out var multiplier_1);
-                this.spikable.Network.TryGetByTag("Multiplier.Multiplier = 0", out var multiplier_0);
-                this.spikable.Network.TryGetByTag("Multiplier.Product = 1", out var product_1);
-                this.spikable.Network.TryGetByTag("Multiplier.Product = 0", out var product_0);
-
-                ArgumentNullException.ThrowIfNull(addend1_1);
-                ArgumentNullException.ThrowIfNull(addend1_0);
-                ArgumentNullException.ThrowIfNull(addend2_1);
-                ArgumentNullException.ThrowIfNull(addend2_0);
-                ArgumentNullException.ThrowIfNull(sum_1);
-                ArgumentNullException.ThrowIfNull(sum_0);
-                ArgumentNullException.ThrowIfNull(carryOver_1);
-                ArgumentNullException.ThrowIfNull(carryOver_0);
-                ArgumentNullException.ThrowIfNull(precedingCarryOver_1);
-                ArgumentNullException.ThrowIfNull(precedingCarryOver_0);
-
-                ArgumentNullException.ThrowIfNull(multiplicand_1);
-                ArgumentNullException.ThrowIfNull(multiplicand_0);
-                ArgumentNullException.ThrowIfNull(multiplier_1);
-                ArgumentNullException.ThrowIfNull(multiplier_0);
-                ArgumentNullException.ThrowIfNull(product_1);
-                ArgumentNullException.ThrowIfNull(product_0);
-
-                var factorString = InputBox.ShowDialog
-                (
-                    this,
-                    "Factors",
-                    "Enter two binary factors separated by a comma (,):",
-                    string.Empty
-                );
-
-                ArgumentOutOfRangeException.ThrowIfNotEqual(factorString.Count(c => c == ','), 1);
-                var factors = factorString.Split(',');
-                ArgumentOutOfRangeException.ThrowIfNotEqual(factors.Length, 2);
-                foreach (var factor in factors)
-                    foreach (var chunk16Bit in frmTree.ChunksUpto(factor, 16))
-                        int.Parse(chunk16Bit, System.Globalization.NumberStyles.BinaryNumber);
-
-                this.StartProcess(
-                    new DynamicMultiplication
+                var factors =
+                    this.ShowOperandsDialog
                     (
-                        new
-                        (
-                            new OperandChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>(
-                                    [
-                                        new NeuronChunk(multiplicand_1.Single()),
-                                        new NeuronChunk(multiplicand_0.Single())
-                                    ]
-                                ),
-                                new EnumerableChunk<INeuronChunk>(
-                                    factors[0].Select(f => f == '0' ? multiplicand_0.Single() : multiplicand_1.Single()).Reverse().Select(n => new NeuronChunk(n)).ToArray()
-                                )
-                            ),
-                            new OperandChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>(
-                                    [
-                                        new NeuronChunk(multiplier_1.Single()),
-                                        new NeuronChunk(multiplier_0.Single())
-                                    ]
-                                ),
-                                new EnumerableChunk<INeuronChunk>(
-                                    factors[1].Select(f => f == '0' ? multiplier_0.Single() : multiplier_1.Single()).Reverse().Select(n => new NeuronChunk(n)).ToArray()
-                                )
-                            ),
-                            new NestedNeuronListChunk(),
-                            null,
-                            null,
-                            new ResultChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>(
-                                    [
-                                        new NeuronChunk(product_1.Single()),
-                                        new NeuronChunk(product_0.Single())
-                                    ]
-                                ),
-                                nameof(DynamicMultiplication.WorkingMemoryInfo.Product)
-                            )
-                        ),
-                        new Addition.WorkingMemoryInfo
-                        (
-                            new EnumerableChunk<INeuronChunk>
-                            (
-                                [
-                                    new NeuronChunk(precedingCarryOver_1.Single()),
-                                    new NeuronChunk(precedingCarryOver_0.Single())
-                                ]
-                            ),
-                            new OperandChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        new NeuronChunk(addend1_1.Single()),
-                                        new NeuronChunk(addend1_0.Single())
-                                    ]
-                                )
-                            ),
-                            new OperandChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        new NeuronChunk(addend2_1.Single()),
-                                        new NeuronChunk(addend2_0.Single())
-                                    ]
-                                )
-                            ),
-                            new ResultChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        new NeuronChunk(sum_1.Single()),
-                                        new NeuronChunk(sum_0.Single())
-                                    ]
-                                ),
-                                nameof(Addition.WorkingMemoryInfo.Sum)
-                            ),
-                            new ResultChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        new NeuronChunk(carryOver_1.Single()),
-                                        new NeuronChunk(carryOver_0.Single())
-                                    ]
-                                ),
-                                nameof(Addition.WorkingMemoryInfo.CarryOver)
-                            )
-                        ),
+                        "Factors",
+                        "Enter two binary factors separated by a comma (,):"
+                    );
+
+                this.StartProcess
+                (
+                    frmTree.CreateDynamicMultiplication
+                    (
+                        this.spikable.Network,
+                        int.Parse(factors[0], NumberStyles.BinaryNumber),
+                        int.Parse(factors[1], NumberStyles.BinaryNumber),
                         (dm) =>
                         {
                             this.StopProcessing();
@@ -848,6 +707,172 @@ namespace ei8.Prototypes.HelloWorm
                     )
                 );
             }
+        }
+
+        internal static DynamicMultiplication CreateDynamicMultiplication
+        (
+            ReadOnlyNetwork network,
+            int multiplicand,
+            int multiplier,
+            Action<DynamicMultiplication> completionCallback
+        )
+        {
+            network.TryGetByTag("Adder1.Addend1 = 1", out var addend1_1);
+            network.TryGetByTag("Adder1.Addend1 = 0", out var addend1_0);
+            network.TryGetByTag("Adder1.Addend2 = 1", out var addend2_1);
+            network.TryGetByTag("Adder1.Addend2 = 0", out var addend2_0);
+            network.TryGetByTag("Adder1.Sum = 1", out var sum_1);
+            network.TryGetByTag("Adder1.Sum = 0", out var sum_0);
+            network.TryGetByTag("Adder1.CarryOver = 1", out var carryOver_1);
+            network.TryGetByTag("Adder1.CarryOver = 0", out var carryOver_0);
+            network.TryGetByTag("Adder1.PrecedingCarryOver = 1", out var precedingCarryOver_1);
+            network.TryGetByTag("Adder1.PrecedingCarryOver = 0", out var precedingCarryOver_0);
+
+            network.TryGetByTag("Multiplier.Multiplicand = 1", out var multiplicand_1);
+            network.TryGetByTag("Multiplier.Multiplicand = 0", out var multiplicand_0);
+            network.TryGetByTag("Multiplier.Multiplier = 1", out var multiplier_1);
+            network.TryGetByTag("Multiplier.Multiplier = 0", out var multiplier_0);
+            network.TryGetByTag("Multiplier.Product = 1", out var product_1);
+            network.TryGetByTag("Multiplier.Product = 0", out var product_0);
+
+            ArgumentNullException.ThrowIfNull(addend1_1);
+            ArgumentNullException.ThrowIfNull(addend1_0);
+            ArgumentNullException.ThrowIfNull(addend2_1);
+            ArgumentNullException.ThrowIfNull(addend2_0);
+            ArgumentNullException.ThrowIfNull(sum_1);
+            ArgumentNullException.ThrowIfNull(sum_0);
+            ArgumentNullException.ThrowIfNull(carryOver_1);
+            ArgumentNullException.ThrowIfNull(carryOver_0);
+            ArgumentNullException.ThrowIfNull(precedingCarryOver_1);
+            ArgumentNullException.ThrowIfNull(precedingCarryOver_0);
+
+            ArgumentNullException.ThrowIfNull(multiplicand_1);
+            ArgumentNullException.ThrowIfNull(multiplicand_0);
+            ArgumentNullException.ThrowIfNull(multiplier_1);
+            ArgumentNullException.ThrowIfNull(multiplier_0);
+            ArgumentNullException.ThrowIfNull(product_1);
+            ArgumentNullException.ThrowIfNull(product_0);
+
+            return new
+            (
+                new
+                (
+                    new OperandChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(multiplicand_1.Single()),
+                                new NeuronChunk(multiplicand_0.Single())
+                            ]
+                        ),
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                .. Convert.ToString(multiplicand, 2)
+                                    .Select
+                                    (
+                                        f => f == '0' ? 
+                                            multiplicand_0.Single() : 
+                                            multiplicand_1.Single()
+                                    )
+                                    .Reverse()
+                                    .Select(n => new NeuronChunk(n))
+                            ]
+                        )
+                    ),
+                    new OperandChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(multiplier_1.Single()),
+                                new NeuronChunk(multiplier_0.Single())
+                            ]
+                        ),
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                .. Convert.ToString(multiplier, 2)
+                                    .Select
+                                    (
+                                        f => f == '0' ? 
+                                            multiplier_0.Single() : 
+                                            multiplier_1.Single()
+                                    )
+                                    .Reverse()
+                                    .Select(n => new NeuronChunk(n))
+                            ]
+                        )
+                    ),
+                    new NestedNeuronListChunk(),
+                    null,
+                    null,
+                    new ResultChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>(
+                            [
+                                new NeuronChunk(product_1.Single()),
+                                new NeuronChunk(product_0.Single())
+                            ]
+                        ),
+                        nameof(DynamicMultiplication.WorkingMemoryInfo.Product)
+                    )
+                ),
+                new Addition.WorkingMemoryInfo
+                (
+                    new EnumerableChunk<INeuronChunk>
+                    (
+                        [
+                            new NeuronChunk(precedingCarryOver_1.Single()),
+                            new NeuronChunk(precedingCarryOver_0.Single())
+                        ]
+                    ),
+                    new OperandChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(addend1_1.Single()),
+                                new NeuronChunk(addend1_0.Single())
+                            ]
+                        )
+                    ),
+                    new OperandChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(addend2_1.Single()),
+                                new NeuronChunk(addend2_0.Single())
+                            ]
+                        )
+                    ),
+                    new ResultChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(sum_1.Single()),
+                                new NeuronChunk(sum_0.Single())
+                            ]
+                        ),
+                        nameof(Addition.WorkingMemoryInfo.Sum)
+                    ),
+                    new ResultChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(carryOver_1.Single()),
+                                new NeuronChunk(carryOver_0.Single())
+                            ]
+                        ),
+                        nameof(Addition.WorkingMemoryInfo.CarryOver)
+                    )
+                ),
+                completionCallback
+            );
         }
 
         private void comparatorToolStripMenuItem_Click(object sender, EventArgs e)
@@ -981,110 +1006,20 @@ namespace ei8.Prototypes.HelloWorm
         {
             if (this.spikable != null)
             {
-                this.spikable.Network.TryGetByTag("Subtractor1.Minuend = 1", out var minuend_1);
-                this.spikable.Network.TryGetByTag("Subtractor1.Minuend = 0", out var minuend_0);
-                this.spikable.Network.TryGetByTag("Subtractor1.Subtrahend = 1", out var subtrahend_1);
-                this.spikable.Network.TryGetByTag("Subtractor1.Subtrahend = 0", out var subtrahend_0);
-                this.spikable.Network.TryGetByTag("Subtractor1.Difference = 1", out var difference_1);
-                this.spikable.Network.TryGetByTag("Subtractor1.Difference = 0", out var difference_0);
-                this.spikable.Network.TryGetByTag("Subtractor1.Borrow = 1", out var borrow_1);
-                this.spikable.Network.TryGetByTag("Subtractor1.Borrow = 0", out var borrow_0);
-                this.spikable.Network.TryGetByTag("PrecedingBorrow = 1", out var precedingBorrow_1);
-                this.spikable.Network.TryGetByTag("PrecedingBorrow = 0", out var precedingBorrow_0);
-
-                ArgumentNullException.ThrowIfNull(minuend_1);
-                ArgumentNullException.ThrowIfNull(minuend_0);
-                ArgumentNullException.ThrowIfNull(subtrahend_1);
-                ArgumentNullException.ThrowIfNull(subtrahend_0);
-                ArgumentNullException.ThrowIfNull(difference_1);
-                ArgumentNullException.ThrowIfNull(difference_0);
-                ArgumentNullException.ThrowIfNull(borrow_1);
-                ArgumentNullException.ThrowIfNull(borrow_0);
-                ArgumentNullException.ThrowIfNull(precedingBorrow_1);
-                ArgumentNullException.ThrowIfNull(precedingBorrow_0);
-
-                var operandsString = InputBox.ShowDialog
-                (
-                    this,
-                    "Minuend, Subtrahend",
-                    "Enter minuend and subtrahend separated by a comma (,):",
-                    string.Empty
-                );
-
-                ArgumentOutOfRangeException.ThrowIfNotEqual(operandsString.Count(c => c == ','), 1);
-                var operands = operandsString.Split(',');
-                ArgumentOutOfRangeException.ThrowIfNotEqual(operands.Length, 2);
-                foreach (var operand in operands)
-                    foreach (var chunk16Bit in frmTree.ChunksUpto(operand, 16))
-                        int.Parse(chunk16Bit, System.Globalization.NumberStyles.BinaryNumber);
-
-                this.StartProcess(
-                    new DynamicSubtraction
+                var operands = 
+                    this.ShowOperandsDialog
                     (
-                        new Subtraction.WorkingMemoryInfo
-                        (
-                            new EnumerableChunk<INeuronChunk>
-                            (
-                                [
-                                    new NeuronChunk(precedingBorrow_1.Single()),
-                                    new NeuronChunk(precedingBorrow_0.Single())
-                                ]
-                            ),
-                            new OperandChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        new NeuronChunk(minuend_1.Single()),
-                                        new NeuronChunk(minuend_0.Single())
-                                    ]
-                                ),
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        .. operands[0].Select(a => a == '0' ? minuend_0.Single() : minuend_1.Single()).Reverse().Select(n => new NeuronChunk(n))
-                                    ]
-                                )
-                            ),
-                            new OperandChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        new NeuronChunk(subtrahend_1.Single()),
-                                        new NeuronChunk(subtrahend_0.Single())
-                                    ]
-                                ),
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        .. operands[1].Select(a => a == '0' ? subtrahend_0.Single() : subtrahend_1.Single()).Reverse().Select(n => new NeuronChunk(n))
-                                    ]
-                                )
-                            ),
-                            new ResultChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        new NeuronChunk(difference_1.Single()),
-                                        new NeuronChunk(difference_0.Single())
-                                    ]
-                                ),
-                                nameof(Subtraction.WorkingMemoryInfo.Difference)
-                            ),
-                            new ResultChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        new NeuronChunk(borrow_1.Single()),
-                                        new NeuronChunk(borrow_0.Single())
-                                    ]
-                                ),
-                                nameof(Subtraction.WorkingMemoryInfo.Borrow)
-                            )
-                        ),
+                        "Minuend, Subtrahend", 
+                        "Enter minuend and subtrahend separated by a comma (,):"
+                    );
+
+                this.StartProcess
+                (
+                    frmTree.CreateDynamicSubtraction
+                    (
+                        this.spikable.Network,
+                        int.Parse(operands[0], NumberStyles.BinaryNumber),
+                        int.Parse(operands[1], NumberStyles.BinaryNumber),
                         (a) =>
                         {
                             this.StopProcessing();
@@ -1098,6 +1033,143 @@ namespace ei8.Prototypes.HelloWorm
                     )
                 );
             }
+        }
+
+        private string[] ShowOperandsDialog(string caption, string message)
+        {
+            var operandsString = 
+                InputBox.ShowDialog
+                (
+                    this,
+                    caption,
+                    message,
+                    string.Empty
+                );
+
+            ArgumentOutOfRangeException.ThrowIfNotEqual(operandsString.Count(c => c == ','), 1);
+            var operands = operandsString.Split(',');
+            ArgumentOutOfRangeException.ThrowIfNotEqual(operands.Length, 2);
+            foreach (var operand in operands)
+                foreach (var chunk16Bit in frmTree.ChunksUpto(operand, 16))
+                    int.Parse(chunk16Bit, System.Globalization.NumberStyles.BinaryNumber);
+
+            return operands;
+        }
+
+        internal static DynamicSubtraction CreateDynamicSubtraction
+        (
+            ReadOnlyNetwork network,
+            int minuend,
+            int subtrahend,
+            Action<DynamicSubtraction> completionCallback
+        )
+        {
+            network.TryGetByTag("Subtractor1.Minuend = 1", out var minuend_1);
+            network.TryGetByTag("Subtractor1.Minuend = 0", out var minuend_0);
+            network.TryGetByTag("Subtractor1.Subtrahend = 1", out var subtrahend_1);
+            network.TryGetByTag("Subtractor1.Subtrahend = 0", out var subtrahend_0);
+            network.TryGetByTag("Subtractor1.Difference = 1", out var difference_1);
+            network.TryGetByTag("Subtractor1.Difference = 0", out var difference_0);
+            network.TryGetByTag("Subtractor1.Borrow = 1", out var borrow_1);
+            network.TryGetByTag("Subtractor1.Borrow = 0", out var borrow_0);
+            network.TryGetByTag("Subtractor1.PrecedingBorrow = 1", out var precedingBorrow_1);
+            network.TryGetByTag("Subtractor1.PrecedingBorrow = 0", out var precedingBorrow_0);
+
+            ArgumentNullException.ThrowIfNull(minuend_1);
+            ArgumentNullException.ThrowIfNull(minuend_0);
+            ArgumentNullException.ThrowIfNull(subtrahend_1);
+            ArgumentNullException.ThrowIfNull(subtrahend_0);
+            ArgumentNullException.ThrowIfNull(difference_1);
+            ArgumentNullException.ThrowIfNull(difference_0);
+            ArgumentNullException.ThrowIfNull(borrow_1);
+            ArgumentNullException.ThrowIfNull(borrow_0);
+            ArgumentNullException.ThrowIfNull(precedingBorrow_1);
+            ArgumentNullException.ThrowIfNull(precedingBorrow_0);
+
+            return new
+            (
+                new Subtraction.WorkingMemoryInfo
+                (
+                    new EnumerableChunk<INeuronChunk>
+                    (
+                        [
+                            new NeuronChunk(precedingBorrow_1.Single()),
+                            new NeuronChunk(precedingBorrow_0.Single())
+                        ]
+                    ),
+                    new OperandChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(minuend_1.Single()),
+                                new NeuronChunk(minuend_0.Single())
+                            ]
+                        ),
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                .. Convert.ToString(minuend, 2)
+                                    .Select
+                                    (
+                                        a => a == '0' ? 
+                                            minuend_0.Single() : 
+                                            minuend_1.Single()
+                                    )
+                                    .Reverse()
+                                    .Select(n => new NeuronChunk(n))
+                            ]
+                        )
+                    ),
+                    new OperandChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(subtrahend_1.Single()),
+                                new NeuronChunk(subtrahend_0.Single())
+                            ]
+                        ),
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                .. Convert.ToString(subtrahend, 2)
+                                    .Select
+                                    (
+                                        a => a == '0' ? 
+                                            subtrahend_0.Single() : 
+                                            subtrahend_1.Single()
+                                    )
+                                    .Reverse()
+                                    .Select(n => new NeuronChunk(n))
+                            ]
+                        )
+                    ),
+                    new ResultChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(difference_1.Single()),
+                                new NeuronChunk(difference_0.Single())
+                            ]
+                        ),
+                        nameof(Subtraction.WorkingMemoryInfo.Difference)
+                    ),
+                    new ResultChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(borrow_1.Single()),
+                                new NeuronChunk(borrow_0.Single())
+                            ]
+                        ),
+                        nameof(Subtraction.WorkingMemoryInfo.Borrow)
+                    )
+                ),
+                completionCallback
+            );
         }
 
         private void dynamicDivisionToolStripMenuItem1_Click(object sender, EventArgs e)

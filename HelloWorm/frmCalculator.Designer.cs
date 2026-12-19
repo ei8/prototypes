@@ -176,10 +176,6 @@
 
         #endregion
         private TextBox txtOperand1;
-        private Button btnMultiplication;
-        private Button btnSubtraction;
-        private Button btnAddition;
-        private Button btnDivision;
         private Button btnClear;
         private TextBox txtOperand2;
         private TextBox txtResult;
