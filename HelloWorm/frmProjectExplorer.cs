@@ -53,6 +53,8 @@ namespace ei8.Prototypes.HelloWorm
                     result = 5;
                 else if (o is Worksheet)
                     result = 6;
+                else if (o is Calculator)
+                    result = 7;
 
                 return result;
             };
@@ -180,7 +182,11 @@ namespace ei8.Prototypes.HelloWorm
         private void treeView_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode  == Keys.Enter && this.treeView.SelectedNode != null)
-                this.DocumentActivationRequested?.Invoke(this, new DocumentActivationRequestedEventArgs((IObject)this.treeView.SelectedNode.Tag));
+                this.DocumentActivationRequested?.Invoke
+                (
+                    this, 
+                    new DocumentActivationRequestedEventArgs((IObject)this.treeView.SelectedNode.Tag)
+                );
         }
     }
 }

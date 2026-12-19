@@ -5,30 +5,28 @@ using System.ComponentModel;
 
 namespace ei8.Prototypes.HelloWorm
 {
-    public class Graph : IGraph
+    public class Graph : TemporalProcessBase, IGraph
     {
-        public event PropertyChangedEventHandler? PropertyChanged;
         public event EventHandler? Reloaded;
         public event EventHandler<ActivityLoggedEventArgs>? ActivityLogged;
 
         private readonly ConcurrentDictionary<Guid, NeuronSpikeInfo> spikes;
         private readonly GraphSettings settings;
-        private bool isPlaying;
 
-        public Graph(ISpikableReporting spikable)
+        public Graph(ISpikable spikable)
         {
             this.Spikable = spikable;
             this.Spikable.Triggered += this.Spikable_Triggered;
             this.Spikable.Fired += this.Spikable_Fired;
 
             this.spikes = new();
-            this.settings = new GraphSettings();
+            this.settings = new()
+            {
+                ShortenMirrorTags = true,
+                SustainTriggered = false,
+                SustainFired = true
+            };
 
-            this.settings.ShortenMirrorTags = true;
-            this.settings.SustainTriggered = false;
-            this.settings.SustainFired = true;
-
-            this.isPlaying = true;
             this.PropertyChanged += this.Graph_PropertyChanged;
         }
 
@@ -42,10 +40,6 @@ namespace ei8.Prototypes.HelloWorm
                     break;
             }
         }
-
-        public ISpikableReporting Spikable { get; }
-
-        public GraphSettings Settings => this.settings;
 
         private void OnActivityLogged(ActivityLoggedEventArgs e)
         {
@@ -66,7 +60,7 @@ namespace ei8.Prototypes.HelloWorm
 
         private void Spikable_Fired(object? sender, FiredEventArgs e)
         {
-            if (this.isPlaying)
+            if (this.IsPlaying)
                 this.OnActivityLogged(
                     new ActivityLoggedEventArgs(
                         e.FireInfo.Triggers.Select(t => t.PresynapticId),
@@ -78,7 +72,7 @@ namespace ei8.Prototypes.HelloWorm
 
         private void Spikable_Triggered(object? sender, TriggeredEventArgs e)
         {
-            if (this.isPlaying)
+            if (this.IsPlaying)
                 this.OnActivityLogged(
                     new ActivityLoggedEventArgs(
                         e.ReflexArc.Any() ? [e.ReflexArc.Last().Target.Id] : Enumerable.Empty<Guid>(),
@@ -88,9 +82,9 @@ namespace ei8.Prototypes.HelloWorm
                 );
         }
 
-        public void ProcessTick()
+        public override void ProcessTick()
         {
-            if (this.isPlaying)
+            if (this.IsPlaying)
             {
                 var activeSpikes = this.spikes.Where(s => s.Value.Status != NeuronStatusValue.NotSet);
 
@@ -117,29 +111,13 @@ namespace ei8.Prototypes.HelloWorm
             }
         }
 
-        public bool IsPlaying => this.isPlaying;
-
-        public void Play()
-        {
-            if (!this.isPlaying)
-            {
-                this.isPlaying = true;
-                this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(this.IsPlaying)));
-            }
-        }
-
-        public void Pause()
-        {
-            if (this.isPlaying)
-            {
-                this.isPlaying = false;
-                this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(this.IsPlaying)));
-            }
-        }
-
         public void Reload()
         {
             this.Reloaded?.Invoke(this, EventArgs.Empty);
         }
+
+        public GraphSettings Settings => this.settings;
+
+        public ISpikable Spikable { get; }
     }
 }

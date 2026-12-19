@@ -6,7 +6,7 @@ using System.ComponentModel;
 
 namespace ei8.Prototypes.HelloWorm
 {
-    public class Dish : IRectangularComposite, ITemporal, INamed
+    public class Dish : TemporalProcessBase, IRectangularComposite, INamed
     {
         public enum ModeValue
         {
@@ -15,18 +15,11 @@ namespace ei8.Prototypes.HelloWorm
         }
 
         private static readonly Logger logger = LogManager.GetCurrentClassLogger();
-        public event PropertyChangedEventHandler? PropertyChanged;
+
         public event NotifyCollectionChangedEventHandler? NotifyCollectionChanged;
 
         private IImmutableList<IComponent> components;
         private DateTime lastEmission;
-
-        private bool isPlaying;
-        private ModeValue mode;
-
-        private string name;
-
-        private int timerResolution;
         private readonly IServiceProvider serviceProvider;
 
         private object IndexLock { get; } = new();
@@ -39,10 +32,8 @@ namespace ei8.Prototypes.HelloWorm
             this.Regenerate = true;
             this.lastEmission = DateTime.MinValue;
 
-            this.isPlaying = false;
-            this.mode = ModeValue.Forage;
-
-            this.name = string.Empty;
+            this.IsPlaying = false;
+            this.Mode = ModeValue.Forage;
 
             this.ShowGrid = false;
             this.ShowRectangularRectangles = false;
@@ -57,11 +48,23 @@ namespace ei8.Prototypes.HelloWorm
             this.EmissionInterval = 500;
 
             this.serviceProvider = serviceProvider;
+
+            this.PropertyChanged += this.Dish_PropertyChanged;
         }
 
-        public void ProcessTick()
+        private void Dish_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            switch (this.mode)
+            switch (e.PropertyName)
+            {
+                case nameof(Calculator.IsPlaying):
+                    Dish.logger.Info(new LogMessageGenerator(() => $"{this.GetFullName()} - {(this.IsPlaying ? "played." : "paused.")}"));
+                    break;
+            }
+        }
+
+        public override void ProcessTick()
+        {
+            switch (this.Mode)
             {
                 case ModeValue.RotationTest:
                     foreach (var worm in this.Components.OfType<Worm>())
@@ -248,53 +251,26 @@ namespace ei8.Prototypes.HelloWorm
                 this.Add(em);
         }
 
-        public void Play()
-        {
-            this.IsPlaying = true;
-        }
-
-        public void Pause()
-        {
-            this.IsPlaying = false;
-        }
-
         public ModeValue Mode
         {
-            get => this.mode;
-            set
-            {
-                this.mode = value;
-            }
+            get;
+            set;
         }
 
         public Point Location { get; set; }
         public Size Size { get; set; }
         public IEnumerable<IComponent> Components => this.components; 
         public bool Regenerate { get; set; }
-        public bool IsPlaying 
+
+        public required string Name
         {
-            get => this.isPlaying;
+            get;
             set
             {
-                if (this.isPlaying != value)
+                if (field != value)
                 {
-                    this.isPlaying = value;
-                    this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsPlaying)));
-
-                    Dish.logger.Info(new LogMessageGenerator(() => $"{this.GetFullName()} - {(this.IsPlaying ? "played." : "paused.")}"));
-                }
-            }
-        }
-
-        public string Name
-        {
-            get => this.name;
-            set
-            {
-                if (this.name != value)
-                {
-                    this.name = value;
-                    this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));
+                    field = value;
+                    this.OnPropertyChanged();
                 }
             }
         }
@@ -326,19 +302,19 @@ namespace ei8.Prototypes.HelloWorm
         [Category(nameof(Constants.PropertyCategory.Time))]
         public int TimerResolution
         {
-            get => this.timerResolution;
+            get;
             set
             {
-                if (this.timerResolution != value)
+                if (field != value)
                 {
-                    this.timerResolution = value;
-                    this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(TimerResolution)));
+                    field = value;
+                    this.OnPropertyChanged();
                 }
             }
         }
 
         [Category(nameof(Constants.PropertyCategory.Time))]
         public int EmissionInterval { get; set; }
-        public required IComposite Parent { get; set; }
+        public required IComposite? Parent { get; set; }
     }
 }

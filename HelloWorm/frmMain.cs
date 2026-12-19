@@ -1,5 +1,8 @@
 ﻿using ei8.Cortex.Coding;
 using ei8.Cortex.Coding.d23;
+using ei8.Cortex.Coding.d23.Math.Arithmetic;
+using ei8.Cortex.Coding.d23.Math.Comparison;
+using ei8.Cortex.Coding.d23.Math.TruthTables;
 using ei8.Cortex.Coding.Mirrors;
 using ei8.Cortex.Coding.Model.Reflection;
 using Microsoft.Extensions.DependencyInjection;
@@ -46,12 +49,12 @@ namespace ei8.Prototypes.HelloWorm
         {
             if (e.Object is Dish dish)
             {
-                var matchingDishForm = this.dockPanel1.Documents.SingleOrDefault(d => d is frmDish fd && fd.Dish == dish);
+                var matchingDishForm = this.dockPanel1.Documents.SingleOrDefault(d => d is frmDish fd && fd.TypedComponent == dish);
 
                 if (matchingDishForm != null)
                     matchingDishForm.DockHandler.Show();
                 else
-                    this.ShowDish(dish);
+                    this.ShowComponent<Dish, frmDish>(dish);
             }
         }
 
@@ -77,8 +80,8 @@ namespace ei8.Prototypes.HelloWorm
 
         private void DockPanel1_ActiveContentChanged(object? sender, EventArgs e)
         {
-            if (this.dockPanel1.ActiveContent is frmDish fw)
-                this.selectionService.SetSelectedComponents(new[] { fw.Dish });
+            if (this.dockPanel1.ActiveContent is IComponentForm cf)
+                this.selectionService.SetSelectedComponents(new[] { cf.Component });
         }
 
         private void SelectionService_SelectionChanged(object? sender, EventArgs e)
@@ -86,7 +89,7 @@ namespace ei8.Prototypes.HelloWorm
             if (this.selectionService.PrimarySelection is Dish d)
                 d.NotifyCollectionChanged += this.Dish_NotifyCollectionChanged;
 
-            this.mnuViewCode.Enabled = this.selectionService.PrimarySelection is ISpikableReporting;
+            this.mnuViewCode.Enabled = this.selectionService.PrimarySelection is ISpikable;
 
             if (this.selectionService.PrimarySelection is INotifyPropertyChanged t)
             {
@@ -99,6 +102,8 @@ namespace ei8.Prototypes.HelloWorm
         {
             switch (e.PropertyName)
             {
+                case nameof(Dish.CanPlay):
+                case nameof(Dish.CanStop):
                 case nameof(Dish.IsPlaying):
                     this.UpdateTemporalToolbar();
                     break;
@@ -107,15 +112,15 @@ namespace ei8.Prototypes.HelloWorm
 
         private void UpdateTemporalToolbar()
         {
-            if (this.selectionService.PrimarySelection is ITemporal t)
+            if (this.selectionService.PrimarySelection is ITemporalProcess t)
             {
-                this.tsbTemporalPlay.Enabled = !t.IsPlaying;
-                this.tsbTemporalPause.Enabled = t.IsPlaying;
+                this.tsbTemporalPlay.Enabled = t.CanPlay;
+                this.tsbTemporalStop.Enabled = t.CanStop;
             }
             else
             {
                 this.tsbTemporalPlay.Enabled =
-                    this.tsbTemporalPause.Enabled =
+                    this.tsbTemporalStop.Enabled =
                     false;
             }
         }
@@ -146,14 +151,14 @@ namespace ei8.Prototypes.HelloWorm
 
         private void tsbTemporalPlay_Click(object sender, EventArgs e)
         {
-            if (this.selectionService.PrimarySelection is ITemporal t)
+            if (this.selectionService.PrimarySelection is ITemporalProcess t)
                 t.Play();
         }
 
-        private void tsbTemporalPause_Click(object sender, EventArgs e)
+        private void tsbTemporalStop_Click(object sender, EventArgs e)
         {
-            if (this.selectionService.PrimarySelection is ITemporal t)
-                t.Pause();
+            if (this.selectionService.PrimarySelection is ITemporalProcess t)
+                t.Stop();
         }
 
         private void frmMain_Load(object sender, EventArgs e)
@@ -310,19 +315,19 @@ namespace ei8.Prototypes.HelloWorm
 
                 // HACK: use to add worm without need for an Avatar
                 var matchingDishForm = this.dockPanel1.Documents.SingleOrDefault(d => d is frmDish);
-                if (matchingDishForm is frmDish fd && fd.Dish != null)
+                if (matchingDishForm is frmDish fd && fd.TypedComponent != null)
                 {
                     var newWorm = this.serviceProvider.GetRequiredService<Worm>();
                     newWorm.Initialize(
                         ExtensionMethods.CreateUnusedName(
                             (i) => $"{nameof(Worm)}{i.ToString()}",
-                            (s) => fd.Dish.Components.OfType<INamed>().Any(dcn => dcn.Name == s)
+                            (s) => fd.TypedComponent.Components.OfType<INamed>().Any(dcn => dcn.Name == s)
                         ),
-                        fd.Dish
+                        fd.TypedComponent
                     );
                     newWorm.Load(ns);
                     newWorm.Initialize(this.settingsService.Mirrors);
-                    fd.Dish.Add(newWorm);
+                    fd.TypedComponent.Add(newWorm);
                 }
 
                 // Create neurons
@@ -363,18 +368,11 @@ namespace ei8.Prototypes.HelloWorm
         private void mnuProjectAddDish_Click(object sender, EventArgs e)
         {
             var newDish = serviceProvider.GetRequiredService<Dish>();
-            this.ShowDish(newDish);
+            this.ShowComponent<Dish, frmDish>(newDish);
 
             var project = this.projectService.GetProject();
             ArgumentNullException.ThrowIfNull(project);
             project.Add(newDish);
-        }
-
-        private void ShowDish(Dish dish)
-        {
-            var fp = this.serviceProvider.GetRequiredService<frmDish>();
-            fp.Dish = dish;
-            fp.Show(this.dockPanel1, DockState.Document);
         }
 
         private void mnuFileNewProject_Click(object sender, EventArgs e)
@@ -399,7 +397,7 @@ namespace ei8.Prototypes.HelloWorm
 
         private void mnuViewCodeGraph_Click(object sender, EventArgs e)
         {
-            if (this.selectionService.PrimarySelection is ISpikableReporting)
+            if (this.selectionService.PrimarySelection is ISpikable)
             {
                 var fc = this.serviceProvider.GetRequiredService<frmGraph>();
                 fc.Show(this.dockPanel1, DockState.Document);
@@ -413,7 +411,7 @@ namespace ei8.Prototypes.HelloWorm
 
         private void mnuTimePause_Click(object sender, EventArgs e)
         {
-            this.tsbTemporalPause_Click(sender, EventArgs.Empty);
+            this.tsbTemporalStop_Click(sender, EventArgs.Empty);
         }
 
         private void mnuViewToolbox_Click(object sender, EventArgs e)
@@ -521,6 +519,145 @@ namespace ei8.Prototypes.HelloWorm
         private void aboutHelloWormToolStripMenuItem_Click(object sender, EventArgs e)
         {
             MessageBox.Show($"Hello Worm v{Application.ProductVersion.Split('+').First()}");
+        }
+
+        private void mnuProjectAddCalculator_Click(object sender, EventArgs e)
+        {
+            var newCalculator = serviceProvider.GetRequiredService<Calculator>();
+            this.ShowComponent<Calculator, frmCalculator>(newCalculator);
+
+            var sheet = this.serviceProvider.GetRequiredService<Worksheet>();
+            sheet.Load(frmMain.CreateCalculator());
+            sheet.Initialize($"{nameof(Worksheet)} - Calculator", newCalculator);
+            newCalculator.Add(sheet);
+            var project = this.projectService.GetProject();
+            ArgumentNullException.ThrowIfNull(project);
+            project.Add(newCalculator);
+        }
+
+        private void ShowComponent<TComp, TForm>(TComp component)
+            where TForm : notnull, DockContent, IComponentForm<TComp>
+            where TComp : IComponent, INamed
+        {
+            var form = 
+                this.dockPanel1.Contents.OfType<TForm>().SingleOrDefault(dc => dc.Text == component.Name);
+
+            if (form == null)
+            {
+                form = this.serviceProvider.GetRequiredService<TForm>();
+                form.TypedComponent = component;
+                component.PropertyChanged += (s, e) =>
+                {
+                    switch (e.PropertyName)
+                    {
+                        case nameof(INamed.Name):
+                            form.Text = component.Name;
+                            break;
+                    }
+                };
+                if (string.IsNullOrEmpty(component.Name))
+                    component.Name =
+                        ExtensionMethods.CreateUnusedName
+                        (
+                            (i) => $"{typeof(TComp).Name}{i}",
+                            (s) => this.dockPanel1.Contents.OfType<TForm>().Any(fd => fd.TypedComponent?.Name == s)
+                        );
+            }
+            form.Show(this.dockPanel1, DockState.Document);
+        }
+
+        private static ReadOnlyNetwork CreateCalculator()
+        {
+            Network net = new();
+
+            string comparatorPrefix = nameof(Comparator) + 1;
+            string subtractorPrefix = nameof(Subtractor) + 1;
+            string adderPrefix = nameof(Adder) + 1;
+            if
+            (
+                #region Adder
+                BinaryNeuronParameter.TryCreate(out var precedingCarryOver, adderPrefix) &&
+                Adder.TryCreate
+                (
+                    out var adder,
+                    Adder.CreateDefaultParameters
+                    (
+                        precedingCarryOver,
+                        0
+                    ),
+                    new(),
+                    parameterExpression: adderPrefix
+                ) &&
+                #endregion
+                #region Subtractor
+                BinaryNeuronParameter.TryCreate(out var precedingBorrow, subtractorPrefix) &&
+                Subtractor.TryCreate
+                (
+                    out var subtractor,
+                    Subtractor.CreateDefaultParameters
+                    (
+                        precedingBorrow,
+                        0
+                    ),
+                    new(),
+                    parameterExpression: subtractorPrefix
+                ) &&
+                #endregion
+                #region Multiplier
+                Multiplier.TryCreate
+                (
+                    out var multiplier,
+                    Multiplier.CreateDefaultParameters(),
+                    new(),
+                    parameterExpression: nameof(Multiplier) + 1
+                ) &&
+                DynamicMultiplier.TryCreate
+                (
+                    out var dynamicMultiplier, //
+                    multiplier,
+                    adder,
+                    nameof(DynamicMultiplier) + 1
+                ) &&
+                #endregion
+                #region Divider
+                Divider.TryCreate
+                (
+                    out var divider,
+                    Divider.CreateDefaultParameters(),
+                    new(),
+                    parameterExpression: nameof(Divider) + 1
+                ) &&
+                BinaryNeuronParameter.TryCreate(out var comparand1, comparatorPrefix) &&
+                BinaryNeuronParameter.TryCreate(out var comparand2, comparatorPrefix) &&
+                BinaryNeuronParameter.TryCreate(out var areEqual, comparatorPrefix) &&
+                BinaryNeuronParameter.TryCreate(out var isLessThan, comparatorPrefix) &&
+                BinaryNeuronParameter.TryCreate(out var isGreaterThan, comparatorPrefix) &&
+                Comparator.TryCreate
+                (
+                    out var COMPARATOR___Comparand1__Comparand2,
+                    new(new(comparand1, comparand2), new(areEqual, isLessThan, isGreaterThan)),
+                    new(InterneuronTagInfo.CreateByCommonTagPrefix(comparatorPrefix, 2))
+                ) &&
+                DynamicDivider.TryCreate
+                (
+                    out var dynamicDivider, //
+                    divider,
+                    COMPARATOR___Comparand1__Comparand2,
+                    multiplier,
+                    subtractor,
+                    nameof(DynamicDivider) + 1
+                )
+                #endregion
+            )
+            {
+                net.AddReplaceItems
+                (
+                    dynamicMultiplier,
+                    dynamicDivider
+                );
+            }
+
+            return net;
         }
     }
 }

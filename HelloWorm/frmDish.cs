@@ -3,20 +3,22 @@ using WeifenLuo.WinFormsUI.Docking;
 
 namespace ei8.Prototypes.HelloWorm
 {
-    public partial class frmDish : DockContent
+    public partial class frmDish : DockContent, IComponentForm<Dish>
     {
         private readonly DishPanel dishPanel;
         public frmDish(ISelectionService selectionService)
         {
             InitializeComponent();
 
-            this.dishPanel = new DishPanel(selectionService);
-            this.dishPanel.Dish = null;
-            this.dishPanel.Dock = DockStyle.Fill;
-            this.dishPanel.Location = new Point(0, 0);
-            this.dishPanel.Name = "dishPanel";
-            this.dishPanel.Size = new Size(800, 450);
-            this.dishPanel.TabIndex = 1;
+            this.dishPanel = new DishPanel(selectionService)
+            {
+                Dish = null,
+                Dock = DockStyle.Fill,
+                Location = new Point(0, 0),
+                Name = "dishPanel",
+                Size = new Size(800, 450),
+                TabIndex = 1
+            };
             this.Controls.Add(dishPanel);
         }
 
@@ -24,14 +26,11 @@ namespace ei8.Prototypes.HelloWorm
         {
             var dish = (Dish)sender!;
             switch (e.PropertyName)
-            {
-                case nameof(Dish.Name):
-                    this.Text = dish.Name;
-                    break;
-                case nameof(Dish.TimerResolution):
+            { 
+                case nameof(TypedComponent.TimerResolution):
                     this.timer1.Interval = dish.TimerResolution;
                     break;
-                case nameof(Dish.IsPlaying):
+                case nameof(TypedComponent.IsPlaying):
                     if (dish.IsPlaying)
                         this.timer1.Start();
                     else
@@ -40,7 +39,23 @@ namespace ei8.Prototypes.HelloWorm
             }
         }
 
-        public Dish? Dish
+        private void frmDish_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            this.TypedComponent = null;
+        }
+
+        private void Timer1_Tick(object sender, EventArgs e)
+        {
+            if (this.TypedComponent != null)
+            {
+                this.TypedComponent.ProcessTick();
+                this.dishPanel.InvalidateDish();
+            }
+        }
+
+        public object? Component => this.TypedComponent;
+
+        public Dish? TypedComponent
         {
             get => this.dishPanel.Dish;
             set
@@ -49,7 +64,7 @@ namespace ei8.Prototypes.HelloWorm
                 {
                     if (this.dishPanel.Dish != null)
                     {
-                        this.dishPanel.Dish.Pause();
+                        this.dishPanel.Dish.Stop();
                         this.dishPanel.Dish.PropertyChanged -= this.Dish_PropertyChanged;
                     }
 
@@ -64,33 +79,6 @@ namespace ei8.Prototypes.HelloWorm
                     this.dishPanel.Invalidate();
                 }
             }
-        }
-
-        private void Timer1_Tick(object sender, EventArgs e)
-        {
-            if (this.Dish != null)
-            {
-                this.Dish.ProcessTick();
-                this.dishPanel.InvalidateDish();
-            }
-        }
-
-        private void frmDish_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            this.Dish = null;
-        }
-
-        private void frmDish_Load(object sender, EventArgs e)
-        {
-            if (this.dishPanel.Dish != null && string.IsNullOrEmpty(this.dishPanel.Dish.Name))
-            {
-                this.dishPanel.Dish.Name = ExtensionMethods.CreateUnusedName(
-                    (i) => $"{typeof(Dish).Name}{i}",
-                    (s) => this.DockPanel.Contents.OfType<frmDish>().Any(fd => fd.Dish?.Name == s)
-                );
-            }
-            else 
-                this.Text = this.Dish?.Name;
         }
     }
 }

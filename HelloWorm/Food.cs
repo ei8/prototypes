@@ -19,11 +19,13 @@ namespace ei8.Prototypes.HelloWorm
 
         public int Life { get; set; }
 
-        public required IComposite Parent { get; set; }
-        public string Name { get; set; }
+        public required IComposite? Parent { get; set; }
+        public required string Name { get; set; }
 
         public void Emit()
         {
+            ArgumentNullException.ThrowIfNull(this.Parent);
+
             var r = new Random();
             var deployCount = Constants.Odor.DeployMin + r.Next(Constants.Odor.DeployExtra);
             var newOdors = new List<Odor>();
@@ -49,10 +51,13 @@ namespace ei8.Prototypes.HelloWorm
             this.Name = target.Name;
         }
 
-        public void Initialize(string name, IRectangularComposite parent)
+        public void Initialize(string name, IComposite parent)
         {
+            parent.ValidateRectangularComposite(out var rc);
+
             var r = new Random();
-            this.Location = new Point(r.Next(parent.Size.Width), r.Next(parent.Size.Height));
+
+            this.Location = new Point(r.Next(rc.Size.Width), r.Next(rc.Size.Height));
             this.Size = new Size(5, 5);
             this.StartAngle = r.Next(Constants.CircleDegreesCount);
             this.SweepAngle = 90 + r.Next(135);

@@ -6,12 +6,11 @@ using ei8.Cortex.Coding.Spiker;
 using NLog;
 using System.Collections.Concurrent;
 using System.Collections.Specialized;
-using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 
 namespace ei8.Prototypes.HelloWorm
 {
-    public class Worm : IMovable, IRectangularComposite, IElliptical, IPerishable, IRegenerative, ISpikableReporting, INamed, ISpikable, INetworkLoadable
+    public class Worm : SpikableBase, IMovable, IRectangularComposite, IElliptical, IPerishable, IRegenerative, INamed, INetworkLoadable
     {
         private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
@@ -44,30 +43,23 @@ namespace ei8.Prototypes.HelloWorm
         private int invokeFailureCount;
         private int rotationCount;
         private int collisionCount;
-        private Size size;
-        private readonly Network network;
         private readonly ConcurrentDictionary<DateTime, FireInfo> fireHistory;
         private Neuron? rotationNeuron;
         private IDictionary<Guid, RotationDirection>? directionValueDictionary;
         private IDictionary<Guid, RotationDegrees>? degreesValueDictionary;
         private IDictionary<SectorValues, Guid>? sectorsValueDictionary;
         private IDictionary<string, Guid>? targetsValueDictionary;
-        private TimeSpan refractoryPeriod;
-        private TimeSpan relatedSpikesPeriod;
-        private int life;
-        private string name;
         private readonly IList<IComponent> components;
-        private readonly ISpikeService spikeService;
 
-        public Worm(ISpikeService spikeService)
+        public Worm(ISpikeService spikeService) : base(spikeService)
         {
             this.invokeFailureCount = 0;
             this.rotationCount = 0;
             this.collisionCount = 0;
             this.Direction = 0;
             this.Location = new Point(0, 0);
-            this.refractoryPeriod = Constants.Worm.InitialRefractoryPeriod;
-            this.relatedSpikesPeriod = Constants.Worm.InitialRelatedSpikesPeriod;
+            this.RefractoryPeriod = Constants.Worm.InitialRefractoryPeriod;
+            this.RelatedSpikesPeriod = Constants.Worm.InitialRelatedSpikesPeriod;
             this.components = [];
 
             var nose = new Nose()
@@ -82,8 +74,6 @@ namespace ei8.Prototypes.HelloWorm
 
             this.Add(nose);
 
-            this.network = new Network();
-
             this.fireHistory = new ConcurrentDictionary<DateTime, FireInfo>();
 
             this.rotationNeuron = null;
@@ -91,13 +81,12 @@ namespace ei8.Prototypes.HelloWorm
             this.degreesValueDictionary = null;
             this.sectorsValueDictionary = null;
             this.targetsValueDictionary = null;
-            this.spikeService = spikeService;
 
             this.SubscribeReporting(
                 this.spikeService,
                 Worm.logger,
-                (s, e) => this.Triggered?.Invoke(this, e),
-                (s, e) => this.Fired?.Invoke(this, e),
+                (s, e) => this.OnTriggered(e),
+                (s, e) => this.OnFired(e),
                 null,
                 (e) =>
                     {
@@ -106,6 +95,7 @@ namespace ei8.Prototypes.HelloWorm
                             this.directionValueDictionary != null &&
                             this.degreesValueDictionary != null &&
                             this.TryParseMotorNeurons(
+                                this.fireHistory,
                                 e.FireInfo,
                                 [
                                     new ResponseParser(
@@ -179,12 +169,12 @@ namespace ei8.Prototypes.HelloWorm
         public Point Location { get; set; }
         public Size Size
         {
-            get => this.size;
+            get;
             set
             {
-                if (this.size != value)
+                if (field != value)
                 {
-                    this.size = value;
+                    field = value;
                     this.Components.OfType<Nose>().Single().Size = new Size(value.Width, value.Width);
                 }
             }
@@ -194,40 +184,34 @@ namespace ei8.Prototypes.HelloWorm
         public int Score { get; set; }
         public int Life 
         { 
-            get => this.life;
+            get;
             set
             {
-                if (this.life != value)
+                if (field != value)
                 {
-                    this.life = value;
-                    this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Worm.Life)));
+                    field = value;
+                    this.OnPropertyChanged();
                 }
             }
         }
 
         public IEnumerable<IComponent> Components => this.components;
 
-        public ReadOnlyNetwork Network => this.network;
-
         public IDictionary<DateTime, FireInfo> FireHistory => this.fireHistory;
 
-        public float ProcessingRatio => ((float)this.rotationCount / (float)this.collisionCount) * 100f;
+        private float ProcessingRatio => ((float)this.rotationCount / (float)this.collisionCount) * 100f;
 
-        public TimeSpan RefractoryPeriod { get => this.refractoryPeriod; set => this.refractoryPeriod = value; }
-
-        public TimeSpan RelatedSpikesPeriod { get => this.relatedSpikesPeriod; set => this.relatedSpikesPeriod = value; }
-
-        public required IComposite Parent { get; set; }
+        public required IComposite? Parent { get; set; }
 
         public required string Name 
-        { 
-            get => this.name;
+        {
+            get;
             set
             {
-                if (this.name != value)
+                if (field != value)
                 {
-                    this.name = value;
-                    this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Worm.Name)));
+                    field = value;
+                    this.OnPropertyChanged();
                 }
             }
         }
@@ -248,9 +232,6 @@ namespace ei8.Prototypes.HelloWorm
         public event EventHandler<MovingEventArgs>? Moving;
         public event EventHandler<CollidedEventArgs>? Collided;
         public event NotifyCollectionChangedEventHandler? NotifyCollectionChanged;
-        public event EventHandler<TriggeredEventArgs>? Triggered;
-        public event EventHandler<FiredEventArgs>? Fired;
-        public event PropertyChangedEventHandler? PropertyChanged;
 
         public void Grow()
         {
@@ -342,7 +323,12 @@ namespace ei8.Prototypes.HelloWorm
                         () => $"{this.GetFullName()} - {info.Receiver.GetFullName()} stimulating {info.Cause.GetFullName()}."
                     )
                 );
-                this.spikeService.Spike(result.Select(r => r.Value), this.network, this.refractoryPeriod);
+                this.spikeService.Spike
+                (
+                    result.Select(r => r.Value), 
+                    this.network, 
+                    this.RefractoryPeriod
+                );
             }
 
             this.Collided?.Invoke(this, new CollidedEventArgs(info));
@@ -370,11 +356,13 @@ namespace ei8.Prototypes.HelloWorm
             );
         }
 
-        public void Initialize(string name, IRectangularComposite parent)
+        public void Initialize(string name, IComposite parent)
         {
+            parent.ValidateRectangularComposite(out var rc);
+
             var r = new Random();
             var wormWidth = Constants.Worm.MinWidth;
-            var center = parent.Size / 2;
+            var center = rc.Size / 2;
             this.Life = Constants.Worm.InitialLife;
             this.Direction = r.Next(Constants.CircleDegreesCount);
             this.Location = new Point(center.Width, center.Height);
@@ -384,9 +372,9 @@ namespace ei8.Prototypes.HelloWorm
             this.Parent = parent;
         }
 
-        public void Initialize(IEnumerable<MirrorConfig>? mirrorConfigs)
+        public override void Initialize([NotNull] IEnumerable<MirrorConfig>? mirrorConfigs)
         {
-            ArgumentNullException.ThrowIfNull(mirrorConfigs);
+            base.Initialize(mirrorConfigs);
 
             var directionValueDictionary = Enum.GetValues<RotationDirection>().ConvertToNeuronValueMap(mirrorConfigs, this.network).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
             var degreesValueDictionary = Enum.GetValues<RotationDegrees>().ConvertToNeuronValueMap(mirrorConfigs, this.network).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
@@ -458,18 +446,6 @@ namespace ei8.Prototypes.HelloWorm
             this.components.Remove(component);
 
             this.NotifyCollectionChanged?.Invoke(this, new(NotifyCollectionChangedAction.Remove, component));
-        }
-
-        public void Spike(params Neuron[] neurons)
-        {
-            if (this.network != null)
-            {
-                this.spikeService.Spike(
-                    neurons,
-                    this.network,
-                    this.refractoryPeriod
-                );
-            }
         }
 
         public void Load(ReadOnlyNetwork network)

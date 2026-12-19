@@ -212,7 +212,7 @@ namespace ei8.Prototypes.HelloWorm
             }
         }
 
-        private static ReadOnlyNetwork CreateDynamicSubtractor()
+        internal static ReadOnlyNetwork CreateDynamicSubtractor()
         {
             Network net = new();
 
@@ -238,7 +238,7 @@ namespace ei8.Prototypes.HelloWorm
             return net;
         }
 
-        private static ReadOnlyNetwork CreateDynamicDivider()
+        internal static ReadOnlyNetwork CreateDynamicDivider()
         {
             Network net = new();
 
@@ -674,7 +674,7 @@ namespace ei8.Prototypes.HelloWorm
             return net;
         }
 
-        private static ReadOnlyNetwork CreateDynamicAdder()
+        internal static ReadOnlyNetwork CreateDynamicAdder()
         {
             Network net = new();
             
@@ -756,7 +756,7 @@ namespace ei8.Prototypes.HelloWorm
             return net;
         }
 
-        private static ReadOnlyNetwork CreateDynamicMultiplier()
+        internal static ReadOnlyNetwork CreateDynamicMultiplier()
         {
             Network net = new();
 

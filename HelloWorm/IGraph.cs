@@ -1,17 +1,13 @@
 ﻿using ei8.Cortex.Coding.d23;
-using System.ComponentModel;
 
 namespace ei8.Prototypes.HelloWorm
 {
-    public interface IGraph : INotifyPropertyChanged, ITemporal
+    public interface IGraph : ITemporalProcess
     {
         event EventHandler<ActivityLoggedEventArgs> ActivityLogged;
         event EventHandler Reloaded;
-
         void Reload();
-
-        ISpikableReporting Spikable { get; }
-
         GraphSettings Settings { get; }
+        ISpikable Spikable { get; }
     }
 }

@@ -29,395 +29,404 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
-            dockPanel1 = new WeifenLuo.WinFormsUI.Docking.DockPanel();
-            statusStrip1 = new StatusStrip();
-            tslblStatus = new ToolStripStatusLabel();
-            tslblCount = new ToolStripStatusLabel();
-            toolStripContainer1 = new ToolStripContainer();
-            menuStrip1 = new MenuStrip();
-            toolStripMenuItem3 = new ToolStripMenuItem();
-            mnuFileNewProject = new ToolStripMenuItem();
-            toolStripSeparator2 = new ToolStripSeparator();
-            exitToolStripMenuItem = new ToolStripMenuItem();
-            mnuView = new ToolStripMenuItem();
-            mnuViewCode = new ToolStripMenuItem();
-            mnuViewCodeGraph = new ToolStripMenuItem();
-            mnuViewCodeTree = new ToolStripMenuItem();
-            toolStripSeparator3 = new ToolStripSeparator();
-            mnuViewToolbox = new ToolStripMenuItem();
-            mnuViewProjectExplorer = new ToolStripMenuItem();
-            mnuViewProperties = new ToolStripMenuItem();
-            mnuViewOutput = new ToolStripMenuItem();
-            toolStripSeparator4 = new ToolStripSeparator();
-            mnuViewResetPeripherals = new ToolStripMenuItem();
-            mnuProject = new ToolStripMenuItem();
-            mnuProjectAddDish = new ToolStripMenuItem();
-            toolStripSeparator1 = new ToolStripSeparator();
-            mnuProjectSettings = new ToolStripMenuItem();
-            toolStripMenuItem2 = new ToolStripMenuItem();
-            mnuTimePlay = new ToolStripMenuItem();
-            mnuTimePause = new ToolStripMenuItem();
-            toolStripMenuItem1 = new ToolStripMenuItem();
-            mnuToolsInitializeAvatar = new ToolStripMenuItem();
-            toolStripMenuItem4 = new ToolStripMenuItem();
-            mnuWindowNewHorizontal = new ToolStripMenuItem();
-            mnuWindowNewVertical = new ToolStripMenuItem();
-            mnuWindowMoveToNextDocumentGroup = new ToolStripMenuItem();
-            mnuWindowMoveToPreviousDocumentGroup = new ToolStripMenuItem();
-            mnuWindowCloseDocumentTab = new ToolStripMenuItem();
-            helpToolStripMenuItem = new ToolStripMenuItem();
-            aboutHelloWormToolStripMenuItem = new ToolStripMenuItem();
-            tsTemporal = new ToolStrip();
-            tsbTemporalPlay = new ToolStripButton();
-            tsbTemporalPause = new ToolStripButton();
-            statusStrip1.SuspendLayout();
-            toolStripContainer1.ContentPanel.SuspendLayout();
-            toolStripContainer1.TopToolStripPanel.SuspendLayout();
-            toolStripContainer1.SuspendLayout();
-            menuStrip1.SuspendLayout();
-            tsTemporal.SuspendLayout();
-            SuspendLayout();
+            this.dockPanel1 = new WeifenLuo.WinFormsUI.Docking.DockPanel();
+            this.statusStrip1 = new StatusStrip();
+            this.tslblStatus = new ToolStripStatusLabel();
+            this.tslblCount = new ToolStripStatusLabel();
+            this.toolStripContainer1 = new ToolStripContainer();
+            this.menuStrip1 = new MenuStrip();
+            this.toolStripMenuItem3 = new ToolStripMenuItem();
+            this.mnuFileNewProject = new ToolStripMenuItem();
+            this.toolStripSeparator2 = new ToolStripSeparator();
+            this.exitToolStripMenuItem = new ToolStripMenuItem();
+            this.mnuView = new ToolStripMenuItem();
+            this.mnuViewCode = new ToolStripMenuItem();
+            this.mnuViewCodeGraph = new ToolStripMenuItem();
+            this.mnuViewCodeTree = new ToolStripMenuItem();
+            this.toolStripSeparator3 = new ToolStripSeparator();
+            this.mnuViewToolbox = new ToolStripMenuItem();
+            this.mnuViewProjectExplorer = new ToolStripMenuItem();
+            this.mnuViewProperties = new ToolStripMenuItem();
+            this.mnuViewOutput = new ToolStripMenuItem();
+            this.toolStripSeparator4 = new ToolStripSeparator();
+            this.mnuViewResetPeripherals = new ToolStripMenuItem();
+            this.mnuProject = new ToolStripMenuItem();
+            this.mnuProjectAddDish = new ToolStripMenuItem();
+            this.mnuProjectAddCalculator = new ToolStripMenuItem();
+            this.toolStripSeparator1 = new ToolStripSeparator();
+            this.mnuProjectSettings = new ToolStripMenuItem();
+            this.toolStripMenuItem2 = new ToolStripMenuItem();
+            this.mnuTimePlay = new ToolStripMenuItem();
+            this.mnuTimePause = new ToolStripMenuItem();
+            this.toolStripMenuItem1 = new ToolStripMenuItem();
+            this.mnuToolsInitializeAvatar = new ToolStripMenuItem();
+            this.toolStripMenuItem4 = new ToolStripMenuItem();
+            this.mnuWindowNewHorizontal = new ToolStripMenuItem();
+            this.mnuWindowNewVertical = new ToolStripMenuItem();
+            this.mnuWindowMoveToNextDocumentGroup = new ToolStripMenuItem();
+            this.mnuWindowMoveToPreviousDocumentGroup = new ToolStripMenuItem();
+            this.mnuWindowCloseDocumentTab = new ToolStripMenuItem();
+            this.helpToolStripMenuItem = new ToolStripMenuItem();
+            this.aboutHelloWormToolStripMenuItem = new ToolStripMenuItem();
+            this.tsTemporal = new ToolStrip();
+            this.tsbTemporalPlay = new ToolStripButton();
+            this.tsbTemporalStop = new ToolStripButton();
+            this.statusStrip1.SuspendLayout();
+            this.toolStripContainer1.ContentPanel.SuspendLayout();
+            this.toolStripContainer1.TopToolStripPanel.SuspendLayout();
+            this.toolStripContainer1.SuspendLayout();
+            this.menuStrip1.SuspendLayout();
+            this.tsTemporal.SuspendLayout();
+            this.SuspendLayout();
             // 
             // dockPanel1
             // 
-            dockPanel1.Dock = DockStyle.Fill;
-            dockPanel1.Location = new Point(0, 0);
-            dockPanel1.Name = "dockPanel1";
-            dockPanel1.Size = new Size(800, 379);
-            dockPanel1.TabIndex = 7;
+            this.dockPanel1.Dock = DockStyle.Fill;
+            this.dockPanel1.Location = new Point(0, 0);
+            this.dockPanel1.Name = "dockPanel1";
+            this.dockPanel1.Size = new Size(800, 379);
+            this.dockPanel1.TabIndex = 7;
             // 
             // statusStrip1
             // 
-            statusStrip1.Items.AddRange(new ToolStripItem[] { tslblStatus, tslblCount });
-            statusStrip1.Location = new Point(0, 428);
-            statusStrip1.Name = "statusStrip1";
-            statusStrip1.Size = new Size(800, 22);
-            statusStrip1.TabIndex = 9;
-            statusStrip1.Text = "statusStrip1";
+            this.statusStrip1.Items.AddRange(new ToolStripItem[] { this.tslblStatus, this.tslblCount });
+            this.statusStrip1.Location = new Point(0, 428);
+            this.statusStrip1.Name = "statusStrip1";
+            this.statusStrip1.Size = new Size(800, 22);
+            this.statusStrip1.TabIndex = 9;
+            this.statusStrip1.Text = "statusStrip1";
             // 
             // tslblStatus
             // 
-            tslblStatus.Name = "tslblStatus";
-            tslblStatus.Size = new Size(785, 17);
-            tslblStatus.Spring = true;
+            this.tslblStatus.Name = "tslblStatus";
+            this.tslblStatus.Size = new Size(785, 17);
+            this.tslblStatus.Spring = true;
             // 
             // tslblCount
             // 
-            tslblCount.Name = "tslblCount";
-            tslblCount.Size = new Size(0, 17);
+            this.tslblCount.Name = "tslblCount";
+            this.tslblCount.Size = new Size(0, 17);
             // 
             // toolStripContainer1
             // 
             // 
             // toolStripContainer1.ContentPanel
             // 
-            toolStripContainer1.ContentPanel.Controls.Add(dockPanel1);
-            toolStripContainer1.ContentPanel.Size = new Size(800, 379);
-            toolStripContainer1.Dock = DockStyle.Fill;
-            toolStripContainer1.Location = new Point(0, 0);
-            toolStripContainer1.Name = "toolStripContainer1";
-            toolStripContainer1.Size = new Size(800, 428);
-            toolStripContainer1.TabIndex = 10;
-            toolStripContainer1.Text = "toolStripContainer1";
+            this.toolStripContainer1.ContentPanel.Controls.Add(this.dockPanel1);
+            this.toolStripContainer1.ContentPanel.Size = new Size(800, 379);
+            this.toolStripContainer1.Dock = DockStyle.Fill;
+            this.toolStripContainer1.Location = new Point(0, 0);
+            this.toolStripContainer1.Name = "toolStripContainer1";
+            this.toolStripContainer1.Size = new Size(800, 428);
+            this.toolStripContainer1.TabIndex = 10;
+            this.toolStripContainer1.Text = "toolStripContainer1";
             // 
             // toolStripContainer1.TopToolStripPanel
             // 
-            toolStripContainer1.TopToolStripPanel.Controls.Add(menuStrip1);
-            toolStripContainer1.TopToolStripPanel.Controls.Add(tsTemporal);
+            this.toolStripContainer1.TopToolStripPanel.Controls.Add(this.menuStrip1);
+            this.toolStripContainer1.TopToolStripPanel.Controls.Add(this.tsTemporal);
             // 
             // menuStrip1
             // 
-            menuStrip1.Dock = DockStyle.None;
-            menuStrip1.Items.AddRange(new ToolStripItem[] { toolStripMenuItem3, mnuView, mnuProject, toolStripMenuItem2, toolStripMenuItem1, toolStripMenuItem4, helpToolStripMenuItem });
-            menuStrip1.Location = new Point(0, 0);
-            menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(800, 24);
-            menuStrip1.TabIndex = 6;
-            menuStrip1.Text = "menuStrip1";
+            this.menuStrip1.Dock = DockStyle.None;
+            this.menuStrip1.Items.AddRange(new ToolStripItem[] { this.toolStripMenuItem3, this.mnuView, this.mnuProject, this.toolStripMenuItem2, this.toolStripMenuItem1, this.toolStripMenuItem4, this.helpToolStripMenuItem });
+            this.menuStrip1.Location = new Point(0, 0);
+            this.menuStrip1.Name = "menuStrip1";
+            this.menuStrip1.Size = new Size(800, 24);
+            this.menuStrip1.TabIndex = 6;
+            this.menuStrip1.Text = "menuStrip1";
             // 
             // toolStripMenuItem3
             // 
-            toolStripMenuItem3.DropDownItems.AddRange(new ToolStripItem[] { mnuFileNewProject, toolStripSeparator2, exitToolStripMenuItem });
-            toolStripMenuItem3.Name = "toolStripMenuItem3";
-            toolStripMenuItem3.Size = new Size(37, 20);
-            toolStripMenuItem3.Text = "&File";
+            this.toolStripMenuItem3.DropDownItems.AddRange(new ToolStripItem[] { this.mnuFileNewProject, this.toolStripSeparator2, this.exitToolStripMenuItem });
+            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
+            this.toolStripMenuItem3.Size = new Size(37, 20);
+            this.toolStripMenuItem3.Text = "&File";
             // 
             // mnuFileNewProject
             // 
-            mnuFileNewProject.Image = (Image)resources.GetObject("mnuFileNewProject.Image");
-            mnuFileNewProject.Name = "mnuFileNewProject";
-            mnuFileNewProject.ShortcutKeys = Keys.Control | Keys.N;
-            mnuFileNewProject.Size = new Size(181, 22);
-            mnuFileNewProject.Text = "New &Project";
-            mnuFileNewProject.Click += mnuFileNewProject_Click;
+            this.mnuFileNewProject.Image = (Image)resources.GetObject("mnuFileNewProject.Image");
+            this.mnuFileNewProject.Name = "mnuFileNewProject";
+            this.mnuFileNewProject.ShortcutKeys = Keys.Control | Keys.N;
+            this.mnuFileNewProject.Size = new Size(181, 22);
+            this.mnuFileNewProject.Text = "New &Project";
+            this.mnuFileNewProject.Click += this.mnuFileNewProject_Click;
             // 
             // toolStripSeparator2
             // 
-            toolStripSeparator2.Name = "toolStripSeparator2";
-            toolStripSeparator2.Size = new Size(178, 6);
+            this.toolStripSeparator2.Name = "toolStripSeparator2";
+            this.toolStripSeparator2.Size = new Size(178, 6);
             // 
             // exitToolStripMenuItem
             // 
-            exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            exitToolStripMenuItem.ShortcutKeys = Keys.Alt | Keys.F4;
-            exitToolStripMenuItem.Size = new Size(181, 22);
-            exitToolStripMenuItem.Text = "E&xit";
-            exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
+            this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
+            this.exitToolStripMenuItem.ShortcutKeys = Keys.Alt | Keys.F4;
+            this.exitToolStripMenuItem.Size = new Size(181, 22);
+            this.exitToolStripMenuItem.Text = "E&xit";
+            this.exitToolStripMenuItem.Click += this.exitToolStripMenuItem_Click;
             // 
             // mnuView
             // 
-            mnuView.DropDownItems.AddRange(new ToolStripItem[] { mnuViewCode, toolStripSeparator3, mnuViewToolbox, mnuViewProjectExplorer, mnuViewProperties, mnuViewOutput, toolStripSeparator4, mnuViewResetPeripherals });
-            mnuView.Name = "mnuView";
-            mnuView.Size = new Size(44, 20);
-            mnuView.Text = "&View";
+            this.mnuView.DropDownItems.AddRange(new ToolStripItem[] { this.mnuViewCode, this.toolStripSeparator3, this.mnuViewToolbox, this.mnuViewProjectExplorer, this.mnuViewProperties, this.mnuViewOutput, this.toolStripSeparator4, this.mnuViewResetPeripherals });
+            this.mnuView.Name = "mnuView";
+            this.mnuView.Size = new Size(44, 20);
+            this.mnuView.Text = "&View";
             // 
             // mnuViewCode
             // 
-            mnuViewCode.DropDownItems.AddRange(new ToolStripItem[] { mnuViewCodeGraph, mnuViewCodeTree });
-            mnuViewCode.Enabled = false;
-            mnuViewCode.Name = "mnuViewCode";
-            mnuViewCode.Size = new Size(174, 22);
-            mnuViewCode.Text = "&Code";
+            this.mnuViewCode.DropDownItems.AddRange(new ToolStripItem[] { this.mnuViewCodeGraph, this.mnuViewCodeTree });
+            this.mnuViewCode.Enabled = false;
+            this.mnuViewCode.Name = "mnuViewCode";
+            this.mnuViewCode.Size = new Size(174, 22);
+            this.mnuViewCode.Text = "&Code";
             // 
             // mnuViewCodeGraph
             // 
-            mnuViewCodeGraph.Name = "mnuViewCodeGraph";
-            mnuViewCodeGraph.ShortcutKeys = Keys.Shift | Keys.F7;
-            mnuViewCodeGraph.Size = new Size(157, 22);
-            mnuViewCodeGraph.Text = "Graph";
-            mnuViewCodeGraph.Click += mnuViewCodeGraph_Click;
+            this.mnuViewCodeGraph.Name = "mnuViewCodeGraph";
+            this.mnuViewCodeGraph.ShortcutKeys = Keys.Shift | Keys.F7;
+            this.mnuViewCodeGraph.Size = new Size(157, 22);
+            this.mnuViewCodeGraph.Text = "Graph";
+            this.mnuViewCodeGraph.Click += this.mnuViewCodeGraph_Click;
             // 
             // mnuViewCodeTree
             // 
-            mnuViewCodeTree.Name = "mnuViewCodeTree";
-            mnuViewCodeTree.ShortcutKeys = Keys.F7;
-            mnuViewCodeTree.Size = new Size(157, 22);
-            mnuViewCodeTree.Text = "&Tree";
-            mnuViewCodeTree.Click += mnuViewCodeTree_Click;
+            this.mnuViewCodeTree.Name = "mnuViewCodeTree";
+            this.mnuViewCodeTree.ShortcutKeys = Keys.F7;
+            this.mnuViewCodeTree.Size = new Size(157, 22);
+            this.mnuViewCodeTree.Text = "&Tree";
+            this.mnuViewCodeTree.Click += this.mnuViewCodeTree_Click;
             // 
             // toolStripSeparator3
             // 
-            toolStripSeparator3.Name = "toolStripSeparator3";
-            toolStripSeparator3.Size = new Size(171, 6);
+            this.toolStripSeparator3.Name = "toolStripSeparator3";
+            this.toolStripSeparator3.Size = new Size(171, 6);
             // 
             // mnuViewToolbox
             // 
-            mnuViewToolbox.Name = "mnuViewToolbox";
-            mnuViewToolbox.Size = new Size(174, 22);
-            mnuViewToolbox.Text = "&Toolbox";
-            mnuViewToolbox.Click += mnuViewToolbox_Click;
+            this.mnuViewToolbox.Name = "mnuViewToolbox";
+            this.mnuViewToolbox.Size = new Size(174, 22);
+            this.mnuViewToolbox.Text = "&Toolbox";
+            this.mnuViewToolbox.Click += this.mnuViewToolbox_Click;
             // 
             // mnuViewProjectExplorer
             // 
-            mnuViewProjectExplorer.Name = "mnuViewProjectExplorer";
-            mnuViewProjectExplorer.Size = new Size(174, 22);
-            mnuViewProjectExplorer.Text = "&Project Explorer";
-            mnuViewProjectExplorer.Click += mnuViewProjectExplorer_Click;
+            this.mnuViewProjectExplorer.Name = "mnuViewProjectExplorer";
+            this.mnuViewProjectExplorer.Size = new Size(174, 22);
+            this.mnuViewProjectExplorer.Text = "&Project Explorer";
+            this.mnuViewProjectExplorer.Click += this.mnuViewProjectExplorer_Click;
             // 
             // mnuViewProperties
             // 
-            mnuViewProperties.Name = "mnuViewProperties";
-            mnuViewProperties.Size = new Size(174, 22);
-            mnuViewProperties.Text = "Properties &Window";
-            mnuViewProperties.Click += mnuViewProperties_Click;
+            this.mnuViewProperties.Name = "mnuViewProperties";
+            this.mnuViewProperties.Size = new Size(174, 22);
+            this.mnuViewProperties.Text = "Properties &Window";
+            this.mnuViewProperties.Click += this.mnuViewProperties_Click;
             // 
             // mnuViewOutput
             // 
-            mnuViewOutput.Name = "mnuViewOutput";
-            mnuViewOutput.Size = new Size(174, 22);
-            mnuViewOutput.Text = "&Output";
-            mnuViewOutput.Click += mnuViewOutput_Click;
+            this.mnuViewOutput.Name = "mnuViewOutput";
+            this.mnuViewOutput.Size = new Size(174, 22);
+            this.mnuViewOutput.Text = "&Output";
+            this.mnuViewOutput.Click += this.mnuViewOutput_Click;
             // 
             // toolStripSeparator4
             // 
-            toolStripSeparator4.Name = "toolStripSeparator4";
-            toolStripSeparator4.Size = new Size(171, 6);
+            this.toolStripSeparator4.Name = "toolStripSeparator4";
+            this.toolStripSeparator4.Size = new Size(171, 6);
             // 
             // mnuViewResetPeripherals
             // 
-            mnuViewResetPeripherals.Name = "mnuViewResetPeripherals";
-            mnuViewResetPeripherals.Size = new Size(174, 22);
-            mnuViewResetPeripherals.Text = "&Reset Peripherals";
-            mnuViewResetPeripherals.Click += mnuViewResetPeripherals_Click;
+            this.mnuViewResetPeripherals.Name = "mnuViewResetPeripherals";
+            this.mnuViewResetPeripherals.Size = new Size(174, 22);
+            this.mnuViewResetPeripherals.Text = "&Reset Peripherals";
+            this.mnuViewResetPeripherals.Click += this.mnuViewResetPeripherals_Click;
             // 
             // mnuProject
             // 
-            mnuProject.DropDownItems.AddRange(new ToolStripItem[] { mnuProjectAddDish, toolStripSeparator1, mnuProjectSettings });
-            mnuProject.Name = "mnuProject";
-            mnuProject.Size = new Size(56, 20);
-            mnuProject.Text = "&Project";
+            this.mnuProject.DropDownItems.AddRange(new ToolStripItem[] { this.mnuProjectAddDish, this.mnuProjectAddCalculator, this.toolStripSeparator1, this.mnuProjectSettings });
+            this.mnuProject.Name = "mnuProject";
+            this.mnuProject.Size = new Size(56, 20);
+            this.mnuProject.Text = "&Project";
             // 
             // mnuProjectAddDish
             // 
-            mnuProjectAddDish.Image = (Image)resources.GetObject("mnuProjectAddDish.Image");
-            mnuProjectAddDish.Name = "mnuProjectAddDish";
-            mnuProjectAddDish.Size = new Size(122, 22);
-            mnuProjectAddDish.Text = "Add &Dish";
-            mnuProjectAddDish.Click += mnuProjectAddDish_Click;
+            this.mnuProjectAddDish.Image = (Image)resources.GetObject("mnuProjectAddDish.Image");
+            this.mnuProjectAddDish.Name = "mnuProjectAddDish";
+            this.mnuProjectAddDish.Size = new Size(180, 22);
+            this.mnuProjectAddDish.Text = "Add &Dish";
+            this.mnuProjectAddDish.Click += this.mnuProjectAddDish_Click;
+            // 
+            // mnuProjectAddCalculator
+            // 
+            this.mnuProjectAddCalculator.Image = (Image)resources.GetObject("mnuProjectAddCalculator.Image");
+            this.mnuProjectAddCalculator.Name = "mnuProjectAddCalculator";
+            this.mnuProjectAddCalculator.Size = new Size(180, 22);
+            this.mnuProjectAddCalculator.Text = "Add &Calculator";
+            this.mnuProjectAddCalculator.Click += this.mnuProjectAddCalculator_Click;
             // 
             // toolStripSeparator1
             // 
-            toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new Size(119, 6);
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new Size(177, 6);
             // 
             // mnuProjectSettings
             // 
-            mnuProjectSettings.Name = "mnuProjectSettings";
-            mnuProjectSettings.Size = new Size(122, 22);
-            mnuProjectSettings.Text = "&Settings";
-            mnuProjectSettings.Click += mnuProjectSettings_Click;
+            this.mnuProjectSettings.Name = "mnuProjectSettings";
+            this.mnuProjectSettings.Size = new Size(180, 22);
+            this.mnuProjectSettings.Text = "&Settings";
+            this.mnuProjectSettings.Click += this.mnuProjectSettings_Click;
             // 
             // toolStripMenuItem2
             // 
-            toolStripMenuItem2.DropDownItems.AddRange(new ToolStripItem[] { mnuTimePlay, mnuTimePause });
-            toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(45, 20);
-            toolStripMenuItem2.Text = "&Time";
+            this.toolStripMenuItem2.DropDownItems.AddRange(new ToolStripItem[] { this.mnuTimePlay, this.mnuTimePause });
+            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
+            this.toolStripMenuItem2.Size = new Size(45, 20);
+            this.toolStripMenuItem2.Text = "&Time";
             // 
             // mnuTimePlay
             // 
-            mnuTimePlay.Image = (Image)resources.GetObject("mnuTimePlay.Image");
-            mnuTimePlay.Name = "mnuTimePlay";
-            mnuTimePlay.ShortcutKeys = Keys.F5;
-            mnuTimePlay.Size = new Size(151, 22);
-            mnuTimePlay.Text = "Play";
-            mnuTimePlay.Click += mnuTimePlay_Click;
+            this.mnuTimePlay.Image = (Image)resources.GetObject("mnuTimePlay.Image");
+            this.mnuTimePlay.Name = "mnuTimePlay";
+            this.mnuTimePlay.ShortcutKeys = Keys.F5;
+            this.mnuTimePlay.Size = new Size(151, 22);
+            this.mnuTimePlay.Text = "Play";
+            this.mnuTimePlay.Click += this.mnuTimePlay_Click;
             // 
             // mnuTimePause
             // 
-            mnuTimePause.Image = (Image)resources.GetObject("mnuTimePause.Image");
-            mnuTimePause.Name = "mnuTimePause";
-            mnuTimePause.ShortcutKeys = Keys.Control | Keys.F5;
-            mnuTimePause.Size = new Size(151, 22);
-            mnuTimePause.Text = "Pause";
-            mnuTimePause.Click += mnuTimePause_Click;
+            this.mnuTimePause.Image = (Image)resources.GetObject("mnuTimePause.Image");
+            this.mnuTimePause.Name = "mnuTimePause";
+            this.mnuTimePause.ShortcutKeys = Keys.Control | Keys.F5;
+            this.mnuTimePause.Size = new Size(151, 22);
+            this.mnuTimePause.Text = "Pause";
+            this.mnuTimePause.Click += this.mnuTimePause_Click;
             // 
             // toolStripMenuItem1
             // 
-            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { mnuToolsInitializeAvatar });
-            toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(46, 20);
-            toolStripMenuItem1.Text = "&Tools";
+            this.toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { this.mnuToolsInitializeAvatar });
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new Size(46, 20);
+            this.toolStripMenuItem1.Text = "&Tools";
             // 
             // mnuToolsInitializeAvatar
             // 
-            mnuToolsInitializeAvatar.Name = "mnuToolsInitializeAvatar";
-            mnuToolsInitializeAvatar.Size = new Size(163, 22);
-            mnuToolsInitializeAvatar.Text = "&Initialize Avatar...";
-            mnuToolsInitializeAvatar.Click += mnuToolsInitializeAvatar_Click;
+            this.mnuToolsInitializeAvatar.Name = "mnuToolsInitializeAvatar";
+            this.mnuToolsInitializeAvatar.Size = new Size(163, 22);
+            this.mnuToolsInitializeAvatar.Text = "&Initialize Avatar...";
+            this.mnuToolsInitializeAvatar.Click += this.mnuToolsInitializeAvatar_Click;
             // 
             // toolStripMenuItem4
             // 
-            toolStripMenuItem4.DropDownItems.AddRange(new ToolStripItem[] { mnuWindowNewHorizontal, mnuWindowNewVertical, mnuWindowMoveToNextDocumentGroup, mnuWindowMoveToPreviousDocumentGroup, mnuWindowCloseDocumentTab });
-            toolStripMenuItem4.Name = "toolStripMenuItem4";
-            toolStripMenuItem4.Size = new Size(63, 20);
-            toolStripMenuItem4.Text = "&Window";
+            this.toolStripMenuItem4.DropDownItems.AddRange(new ToolStripItem[] { this.mnuWindowNewHorizontal, this.mnuWindowNewVertical, this.mnuWindowMoveToNextDocumentGroup, this.mnuWindowMoveToPreviousDocumentGroup, this.mnuWindowCloseDocumentTab });
+            this.toolStripMenuItem4.Name = "toolStripMenuItem4";
+            this.toolStripMenuItem4.Size = new Size(63, 20);
+            this.toolStripMenuItem4.Text = "&Window";
             // 
             // mnuWindowNewHorizontal
             // 
-            mnuWindowNewHorizontal.Name = "mnuWindowNewHorizontal";
-            mnuWindowNewHorizontal.Size = new Size(261, 22);
-            mnuWindowNewHorizontal.Text = "New &Horizontal Document Group";
-            mnuWindowNewHorizontal.Click += mnuWindowNewHorizontal_Click;
+            this.mnuWindowNewHorizontal.Name = "mnuWindowNewHorizontal";
+            this.mnuWindowNewHorizontal.Size = new Size(261, 22);
+            this.mnuWindowNewHorizontal.Text = "New &Horizontal Document Group";
+            this.mnuWindowNewHorizontal.Click += this.mnuWindowNewHorizontal_Click;
             // 
             // mnuWindowNewVertical
             // 
-            mnuWindowNewVertical.Name = "mnuWindowNewVertical";
-            mnuWindowNewVertical.Size = new Size(261, 22);
-            mnuWindowNewVertical.Text = "New &Vertical Document Group";
-            mnuWindowNewVertical.Click += mnuWindowNewVertical_Click;
+            this.mnuWindowNewVertical.Name = "mnuWindowNewVertical";
+            this.mnuWindowNewVertical.Size = new Size(261, 22);
+            this.mnuWindowNewVertical.Text = "New &Vertical Document Group";
+            this.mnuWindowNewVertical.Click += this.mnuWindowNewVertical_Click;
             // 
             // mnuWindowMoveToNextDocumentGroup
             // 
-            mnuWindowMoveToNextDocumentGroup.Name = "mnuWindowMoveToNextDocumentGroup";
-            mnuWindowMoveToNextDocumentGroup.Size = new Size(261, 22);
-            mnuWindowMoveToNextDocumentGroup.Text = "Move to Ne&xt Document Group";
-            mnuWindowMoveToNextDocumentGroup.Click += mnuWindowMoveToNextDocumentGroup_Click;
+            this.mnuWindowMoveToNextDocumentGroup.Name = "mnuWindowMoveToNextDocumentGroup";
+            this.mnuWindowMoveToNextDocumentGroup.Size = new Size(261, 22);
+            this.mnuWindowMoveToNextDocumentGroup.Text = "Move to Ne&xt Document Group";
+            this.mnuWindowMoveToNextDocumentGroup.Click += this.mnuWindowMoveToNextDocumentGroup_Click;
             // 
             // mnuWindowMoveToPreviousDocumentGroup
             // 
-            mnuWindowMoveToPreviousDocumentGroup.Name = "mnuWindowMoveToPreviousDocumentGroup";
-            mnuWindowMoveToPreviousDocumentGroup.Size = new Size(261, 22);
-            mnuWindowMoveToPreviousDocumentGroup.Text = "Move to P&revious Document Group";
-            mnuWindowMoveToPreviousDocumentGroup.Click += mnuWindowMoveToPreviousDocumentGroup_Click;
+            this.mnuWindowMoveToPreviousDocumentGroup.Name = "mnuWindowMoveToPreviousDocumentGroup";
+            this.mnuWindowMoveToPreviousDocumentGroup.Size = new Size(261, 22);
+            this.mnuWindowMoveToPreviousDocumentGroup.Text = "Move to P&revious Document Group";
+            this.mnuWindowMoveToPreviousDocumentGroup.Click += this.mnuWindowMoveToPreviousDocumentGroup_Click;
             // 
             // mnuWindowCloseDocumentTab
             // 
-            mnuWindowCloseDocumentTab.Name = "mnuWindowCloseDocumentTab";
-            mnuWindowCloseDocumentTab.Size = new Size(261, 22);
-            mnuWindowCloseDocumentTab.Text = "Close &Document Tab";
-            mnuWindowCloseDocumentTab.Click += mnuWindowCloseDocumentTab_Click;
+            this.mnuWindowCloseDocumentTab.Name = "mnuWindowCloseDocumentTab";
+            this.mnuWindowCloseDocumentTab.Size = new Size(261, 22);
+            this.mnuWindowCloseDocumentTab.Text = "Close &Document Tab";
+            this.mnuWindowCloseDocumentTab.Click += this.mnuWindowCloseDocumentTab_Click;
             // 
             // helpToolStripMenuItem
             // 
-            helpToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { aboutHelloWormToolStripMenuItem });
-            helpToolStripMenuItem.Name = "helpToolStripMenuItem";
-            helpToolStripMenuItem.Size = new Size(44, 20);
-            helpToolStripMenuItem.Text = "&Help";
+            this.helpToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { this.aboutHelloWormToolStripMenuItem });
+            this.helpToolStripMenuItem.Name = "helpToolStripMenuItem";
+            this.helpToolStripMenuItem.Size = new Size(44, 20);
+            this.helpToolStripMenuItem.Text = "&Help";
             // 
             // aboutHelloWormToolStripMenuItem
             // 
-            aboutHelloWormToolStripMenuItem.Name = "aboutHelloWormToolStripMenuItem";
-            aboutHelloWormToolStripMenuItem.Size = new Size(174, 22);
-            aboutHelloWormToolStripMenuItem.Text = "&About Hello Worm";
-            aboutHelloWormToolStripMenuItem.Click += aboutHelloWormToolStripMenuItem_Click;
+            this.aboutHelloWormToolStripMenuItem.Name = "aboutHelloWormToolStripMenuItem";
+            this.aboutHelloWormToolStripMenuItem.Size = new Size(174, 22);
+            this.aboutHelloWormToolStripMenuItem.Text = "&About Hello Worm";
+            this.aboutHelloWormToolStripMenuItem.Click += this.aboutHelloWormToolStripMenuItem_Click;
             // 
             // tsTemporal
             // 
-            tsTemporal.Dock = DockStyle.None;
-            tsTemporal.Items.AddRange(new ToolStripItem[] { tsbTemporalPlay, tsbTemporalPause });
-            tsTemporal.Location = new Point(3, 24);
-            tsTemporal.Name = "tsTemporal";
-            tsTemporal.Size = new Size(58, 25);
-            tsTemporal.TabIndex = 7;
+            this.tsTemporal.Dock = DockStyle.None;
+            this.tsTemporal.Items.AddRange(new ToolStripItem[] { this.tsbTemporalPlay, this.tsbTemporalStop });
+            this.tsTemporal.Location = new Point(3, 24);
+            this.tsTemporal.Name = "tsTemporal";
+            this.tsTemporal.Size = new Size(58, 25);
+            this.tsTemporal.TabIndex = 7;
             // 
             // tsbTemporalPlay
             // 
-            tsbTemporalPlay.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbTemporalPlay.Image = (Image)resources.GetObject("tsbTemporalPlay.Image");
-            tsbTemporalPlay.ImageTransparentColor = Color.Magenta;
-            tsbTemporalPlay.Name = "tsbTemporalPlay";
-            tsbTemporalPlay.Size = new Size(23, 22);
-            tsbTemporalPlay.Text = "Play";
-            tsbTemporalPlay.Click += tsbTemporalPlay_Click;
+            this.tsbTemporalPlay.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            this.tsbTemporalPlay.Image = (Image)resources.GetObject("tsbTemporalPlay.Image");
+            this.tsbTemporalPlay.ImageTransparentColor = Color.Magenta;
+            this.tsbTemporalPlay.Name = "tsbTemporalPlay";
+            this.tsbTemporalPlay.Size = new Size(23, 22);
+            this.tsbTemporalPlay.Text = "Play";
+            this.tsbTemporalPlay.Click += this.tsbTemporalPlay_Click;
             // 
-            // tsbTemporalPause
+            // tsbTemporalStop
             // 
-            tsbTemporalPause.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            tsbTemporalPause.Image = (Image)resources.GetObject("tsbTemporalPause.Image");
-            tsbTemporalPause.ImageTransparentColor = Color.Magenta;
-            tsbTemporalPause.Name = "tsbTemporalPause";
-            tsbTemporalPause.Size = new Size(23, 22);
-            tsbTemporalPause.Text = "toolStripButton1";
-            tsbTemporalPause.ToolTipText = "Pause";
-            tsbTemporalPause.Click += tsbTemporalPause_Click;
+            this.tsbTemporalStop.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            this.tsbTemporalStop.Image = (Image)resources.GetObject("tsbTemporalStop.Image");
+            this.tsbTemporalStop.ImageTransparentColor = Color.Magenta;
+            this.tsbTemporalStop.Name = "tsbTemporalStop";
+            this.tsbTemporalStop.Size = new Size(23, 22);
+            this.tsbTemporalStop.Text = "toolStripButton1";
+            this.tsbTemporalStop.ToolTipText = "Pause";
+            this.tsbTemporalStop.Click += this.tsbTemporalStop_Click;
             // 
             // frmMain
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(toolStripContainer1);
-            Controls.Add(statusStrip1);
-            Icon = (Icon)resources.GetObject("$this.Icon");
-            IsMdiContainer = true;
-            Name = "frmMain";
-            Text = "Hello Worm - ei8.io";
-            WindowState = FormWindowState.Maximized;
-            Load += frmMain_Load;
-            statusStrip1.ResumeLayout(false);
-            statusStrip1.PerformLayout();
-            toolStripContainer1.ContentPanel.ResumeLayout(false);
-            toolStripContainer1.TopToolStripPanel.ResumeLayout(false);
-            toolStripContainer1.TopToolStripPanel.PerformLayout();
-            toolStripContainer1.ResumeLayout(false);
-            toolStripContainer1.PerformLayout();
-            menuStrip1.ResumeLayout(false);
-            menuStrip1.PerformLayout();
-            tsTemporal.ResumeLayout(false);
-            tsTemporal.PerformLayout();
-            ResumeLayout(false);
-            PerformLayout();
+            this.AutoScaleDimensions = new SizeF(7F, 15F);
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.ClientSize = new Size(800, 450);
+            this.Controls.Add(this.toolStripContainer1);
+            this.Controls.Add(this.statusStrip1);
+            this.Icon = (Icon)resources.GetObject("$this.Icon");
+            this.IsMdiContainer = true;
+            this.Name = "frmMain";
+            this.Text = "Hello Worm - ei8.io";
+            this.WindowState = FormWindowState.Maximized;
+            this.Load += this.frmMain_Load;
+            this.statusStrip1.ResumeLayout(false);
+            this.statusStrip1.PerformLayout();
+            this.toolStripContainer1.ContentPanel.ResumeLayout(false);
+            this.toolStripContainer1.TopToolStripPanel.ResumeLayout(false);
+            this.toolStripContainer1.TopToolStripPanel.PerformLayout();
+            this.toolStripContainer1.ResumeLayout(false);
+            this.toolStripContainer1.PerformLayout();
+            this.menuStrip1.ResumeLayout(false);
+            this.menuStrip1.PerformLayout();
+            this.tsTemporal.ResumeLayout(false);
+            this.tsTemporal.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
         }
 
         #endregion
@@ -436,7 +445,7 @@
         private ToolStripStatusLabel tslblCount;
         private ToolStrip tsTemporal;
         private ToolStripButton tsbTemporalPlay;
-        private ToolStripButton tsbTemporalPause;
+        private ToolStripButton tsbTemporalStop;
         private ToolStripMenuItem mnuProject;
         private ToolStripMenuItem mnuProjectSettings;
         private ToolStripMenuItem mnuProjectAddDish;
@@ -462,5 +471,6 @@
         private ToolStripMenuItem mnuWindowMoveToNextDocumentGroup;
         private ToolStripMenuItem mnuWindowMoveToPreviousDocumentGroup;
         private ToolStripMenuItem mnuWindowCloseDocumentTab;
+        private ToolStripMenuItem mnuProjectAddCalculator;
     }
 }

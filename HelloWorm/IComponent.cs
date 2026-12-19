@@ -2,6 +2,6 @@
 {
     public interface IComponent : IObject
     {
-        IComposite Parent { get; set; }
+        IComposite? Parent { get; set; }
     }
 }

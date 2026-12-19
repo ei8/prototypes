@@ -2,7 +2,7 @@
 
 namespace ei8.Prototypes.HelloWorm
 {
-    public interface IComposite : IObject
+    public interface IComposite : IComponent
     {
         void Add(IComponent component);
 

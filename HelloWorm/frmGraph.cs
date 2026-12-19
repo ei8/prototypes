@@ -29,7 +29,7 @@ namespace ei8.Prototypes.HelloWorm
 
             this.selectionService = selectionService;
 
-            if (this.selectionService.PrimarySelection is ISpikableReporting spikable)
+            if (this.selectionService.PrimarySelection is ISpikable spikable)
             {
                 this.graph = new Graph(spikable);
 

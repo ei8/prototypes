@@ -2,6 +2,6 @@
 {
     public interface ICreatable : IPhysical, IComponent, INamed
     {
-        void Initialize(string name, IRectangularComposite parent);
+        void Initialize(string name, IComposite parent);
     }
 }

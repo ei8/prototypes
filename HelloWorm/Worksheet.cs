@@ -1,85 +1,46 @@
 ﻿using ei8.Cortex.Coding;
 using ei8.Cortex.Coding.d23;
-using ei8.Cortex.Coding.Mirrors;
 using ei8.Cortex.Coding.Spiker;
-using neurUL.Common.Domain.Model;
 using NLog;
-using System.Collections.Concurrent;
-using System.ComponentModel;
 
 namespace ei8.Prototypes.HelloWorm
 {
-    public class Worksheet : ICreatable, ILocated, ISpikableReporting, ISpikable, INetworkLoadable
+    public class Worksheet : SpikableBase, ICreatable, ILocated, INetworkLoadable
     {
         private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
-        private readonly ConcurrentDictionary<DateTime, FireInfo> fireHistory;
-        private readonly ISpikeService spikeService;
-        private string name;
-        private Network network;
-
-        public float ProcessingRatio => 1f;
-
-        public IDictionary<DateTime, FireInfo> FireHistory => this.fireHistory;
-
-        public TimeSpan RefractoryPeriod { get; set; }
-        public TimeSpan RelatedSpikesPeriod { get; set; }
-
-        public ReadOnlyNetwork Network => this.network;
-
         public Point Location { get; set; }
-        public required IComposite Parent { get; set; }
+        public required IComposite? Parent { get; set; }
         public required string Name
         {
-            get => this.name;
+            get;
             set
             {
-                if (this.name != value)
+                if (field != value)
                 {
-                    this.name = value;
-                    this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Worm.Name)));
+                    field = value;
+                    this.OnPropertyChanged();
                 }
             }
         }
 
-        public event EventHandler<TriggeredEventArgs>? Triggered;
-        public event EventHandler<FiredEventArgs>? Fired;
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        public Worksheet(ISpikeService spikeService)
+        public Worksheet(ISpikeService spikeService) : base(spikeService)
         {
             this.RefractoryPeriod = Constants.Worm.InitialRefractoryPeriod;
             this.RelatedSpikesPeriod = Constants.Worm.InitialRelatedSpikesPeriod;
-            this.network = new();
             this.Location = new Point(0, 0);
-            this.spikeService = spikeService;
             this.SubscribeReporting(
                 this.spikeService,
                 Worksheet.logger,
-                (s, e) => this.Triggered?.Invoke(this, e),
-                (s, e) => this.Fired?.Invoke(this, e)
+                (s, e) => this.OnTriggered(e),
+                (s, e) => this.OnFired(e)
             );
-            this.network = new();
         }
 
-        public void Initialize(IEnumerable<MirrorConfig>? mirrorConfigs)
-        {
-            AssertionConcern.AssertArgumentNotNull(mirrorConfigs, nameof(mirrorConfigs));
-        }
-
-        public void Initialize(string name, IRectangularComposite parent)
+        public void Initialize(string name, IComposite parent)
         {
             this.Name = name;
             this.Parent = parent;
-        }
-
-        public void Spike(params Neuron[] neurons)
-        {
-            this.spikeService.Spike(
-                neurons,
-                this.Network,
-                this.RefractoryPeriod
-            );
         }
 
         public void Load(ReadOnlyNetwork network)

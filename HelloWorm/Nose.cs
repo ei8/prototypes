@@ -19,7 +19,7 @@ namespace ei8.Prototypes.HelloWorm
 
         public IEnumerable<IComponent> Components => components;
 
-        public required IComposite Parent { get; set; }
+        public required IComposite? Parent { get; set; }
         public string Name { get => typeof(Nose).Name; set { throw new NotSupportedException(); } }
 
         public event NotifyCollectionChangedEventHandler? NotifyCollectionChanged;

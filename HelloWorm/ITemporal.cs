@@ -1,13 +1,22 @@
-﻿namespace ei8.Prototypes.HelloWorm
+﻿using System.ComponentModel;
+
+namespace ei8.Prototypes.HelloWorm
 {
-    public interface ITemporal
+    public interface ITemporal : INotifyPropertyChanged
     {
-        void ProcessTick();
+        bool CanPlay { get; }
+
+        bool CanStop { get; }
 
         bool IsPlaying { get; }
-        
+
         void Play();
 
-        void Pause();
+        void Stop();
+    }
+
+    public interface ITemporalProcess : ITemporal
+    {
+        void ProcessTick();
     }
 }

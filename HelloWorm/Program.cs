@@ -69,6 +69,7 @@ namespace ei8.Prototypes.HelloWorm
                     services.AddSingleton<ISettingsService, SettingsService>();
                     services.AddSingleton<frmMain>();
                     services.AddTransient<frmDish>();
+                    services.AddTransient<frmCalculator>();
                     services.AddSingleton<frmToolbox>();
                     services.AddSingleton<frmProperties>();
                     services.AddSingleton<frmProjectExplorer>();
@@ -80,6 +81,7 @@ namespace ei8.Prototypes.HelloWorm
                     services.AddTransient<Worksheet>();
                     services.AddTransient<Food>();
                     services.AddTransient<Dish>();
+                    services.AddTransient<Calculator>();
                     services.AddSingleton<IProjectService, ProjectService>();
                     services.AddTransient<Project>();
                 });

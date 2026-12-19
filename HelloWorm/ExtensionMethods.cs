@@ -36,7 +36,7 @@ namespace ei8.Prototypes.HelloWorm
             Action<TriggeredEventArgs>? triggeredHandler = null,
             Action<FiredEventArgs>? firedHandler = null
         )
-            where T : ISpikableReporting, IComponent
+            where T : ISpikable, IComponent
         {
             spikeService.Triggered += (sender, e) =>
             {
@@ -55,9 +55,7 @@ namespace ei8.Prototypes.HelloWorm
                     )
                 );
 
-                if (triggeredHandler != null)
-                    triggeredHandler(e);
-
+                triggeredHandler?.Invoke(e);
                 triggeredInvoker(sender, e);
             };
 
@@ -74,7 +72,7 @@ namespace ei8.Prototypes.HelloWorm
         #endregion
 
         #region Forms
-        public static string GetName(this ISpikableReporting spikable, string formDescription)
+        public static string GetName(this ISpikable spikable, string formDescription)
         {
             var fullName = string.Empty;
             var lifeText = string.Empty;
@@ -114,6 +112,14 @@ namespace ei8.Prototypes.HelloWorm
         #endregion
 
         #region Physical
+        internal static void ValidateRectangularComposite(this IComposite parent, out IRectangularComposite rectangularComposite)
+        {
+            if (!(parent is IRectangularComposite rc))
+                throw new ArgumentException($"Specified '{nameof(parent)}' must be of type '{nameof(IRectangularComposite)}'.");
+
+            rectangularComposite = rc;
+        }
+
         internal static string GetFullName(
             this IComponent component
         )

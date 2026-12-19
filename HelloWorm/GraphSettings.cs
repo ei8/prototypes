@@ -40,7 +40,7 @@ namespace ei8.Prototypes.HelloWorm
                 if (this.hideTagsNeurons !=  value)
                 {
                     this.hideTagsNeurons = value;
-                    this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(HideTagsNeurons)));
+                    this.PropertyChanged?.Invoke(this, new(nameof(HideTagsNeurons)));
                 }
             }
         }
@@ -54,7 +54,7 @@ namespace ei8.Prototypes.HelloWorm
                 if (this.filterNeurons !=  value)
                 {
                     this.filterNeurons = value;
-                    this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(FilterNeurons)));
+                    this.PropertyChanged?.Invoke(this, new(nameof(FilterNeurons)));
                 }
             }
         }
@@ -80,7 +80,7 @@ namespace ei8.Prototypes.HelloWorm
                 if (this.shortenMirrorTags != value)
                 {
                     this.shortenMirrorTags = value;
-                    this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ShortenMirrorTags)));
+                    this.PropertyChanged?.Invoke(this, new(nameof(ShortenMirrorTags)));
                 }
             }
         }

@@ -144,6 +144,15 @@
         pxpCCF8BijtMSkO52gAAAABJRU5ErkJggg==
 </value>
   </data>
+  <data name="mnuProjectAddCalculator.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPCAYAAAA71pVKAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAACOSURBVDhPzZIxDsIwDEVzE6RunRmYOnXo3pmZO8Ed4Dic
+        p/8VW4qU2gjRoV96suLvH2dI2UujeIh7Aj5zjTAHqxHuN6J5E+f19BHD0ItJ4Kfhq+ACmA0PpmE2+NAW
+        +GH4JLZCTifCMAM8+yV4dl3p46fhp3jbua70v4bZ5AN1pX/QzRerEe43+utv/6hSFk9aQtD64z0zAAAA
+        AElFTkSuQmCC
+</value>
+  </data>
   <data name="mnuTimePlay.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPCAYAAAA71pVKAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -171,7 +180,7 @@
         EAAAAABJRU5ErkJggg==
 </value>
   </data>
-  <data name="tsbTemporalPause.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="tsbTemporalStop.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPCAYAAAA71pVKAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
         YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABISURBVDhPYxgc4Nd6Fttf65lngfDPdawxIDEQDRMDyYMV

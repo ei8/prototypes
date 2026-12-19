@@ -49,7 +49,6 @@ namespace ei8.Prototypes.HelloWorm
             Name = "frmDish";
             Text = "Dish";
             FormClosed += frmDish_FormClosed;
-            Load += frmDish_Load;
             ResumeLayout(false);
         }
 

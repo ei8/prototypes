@@ -7,6 +7,7 @@ using ei8.Cortex.Coding.d23.Process.Operation;
 using neurUL.Common.Domain.Model;
 using NLog;
 using System.ComponentModel.Design;
+using System.Globalization;
 using WeifenLuo.WinFormsUI.Docking;
 using Comparison = ei8.Cortex.Coding.d23.Process.Operation.Comparison;
 
@@ -17,7 +18,7 @@ namespace ei8.Prototypes.HelloWorm
         private static readonly Logger logger = LogManager.GetCurrentClassLogger();
 
         private const string FormDescription = "Tree";
-        private readonly ISpikableReporting? spikable;
+        private readonly ISpikable? spikable;
         private readonly ISelectionService selectionService;
         private IProcess? process;
         private bool isProcesing = false;
@@ -29,7 +30,7 @@ namespace ei8.Prototypes.HelloWorm
 
             this.selectionService.SelectionChanged += this.SelectionService_SelectionChanged;
 
-            if (this.selectionService.PrimarySelection is ISpikableReporting spikable)
+            if (this.selectionService.PrimarySelection is ISpikable spikable)
             {
                 this.spikable = spikable;
 
@@ -46,9 +47,8 @@ namespace ei8.Prototypes.HelloWorm
         {
             if (this.spikable != null && this.process != null)
             {
-                this.process.Log
+                frmTree.logger.Log
                 (
-                    frmTree.logger,
                     LogLevel.Info,
                     new LogMessageGenerator
                     (
@@ -530,28 +530,7 @@ namespace ei8.Prototypes.HelloWorm
         {
             if (this.spikable != null)
             {
-                this.spikable.Network.TryGetByTag("Adder1.Addend1 = 1", out var addend1_1);
-                this.spikable.Network.TryGetByTag("Adder1.Addend1 = 0", out var addend1_0);
-                this.spikable.Network.TryGetByTag("Adder1.Addend2 = 1", out var addend2_1);
-                this.spikable.Network.TryGetByTag("Adder1.Addend2 = 0", out var addend2_0);
-                this.spikable.Network.TryGetByTag("Adder1.Sum = 1", out var sum_1);
-                this.spikable.Network.TryGetByTag("Adder1.Sum = 0", out var sum_0);
-                this.spikable.Network.TryGetByTag("Adder1.CarryOver = 1", out var carryOver_1);
-                this.spikable.Network.TryGetByTag("Adder1.CarryOver = 0", out var carryOver_0);
-                this.spikable.Network.TryGetByTag("PrecedingCarryOver = 1", out var precedingCarryOver_1);
-                this.spikable.Network.TryGetByTag("PrecedingCarryOver = 0", out var precedingCarryOver_0);
-
-                ArgumentNullException.ThrowIfNull(addend1_1);
-                ArgumentNullException.ThrowIfNull(addend1_0);
-                ArgumentNullException.ThrowIfNull(addend2_1);
-                ArgumentNullException.ThrowIfNull(addend2_0);
-                ArgumentNullException.ThrowIfNull(sum_1);
-                ArgumentNullException.ThrowIfNull(sum_0);
-                ArgumentNullException.ThrowIfNull(carryOver_1);
-                ArgumentNullException.ThrowIfNull(carryOver_0);
-                ArgumentNullException.ThrowIfNull(precedingCarryOver_1);
-                ArgumentNullException.ThrowIfNull(precedingCarryOver_0);
-
+                
                 var addendString = InputBox.ShowDialog
                 (
                     this,
@@ -567,73 +546,13 @@ namespace ei8.Prototypes.HelloWorm
                     foreach (var chunk16Bit in frmTree.ChunksUpto(addend, 16))
                         int.Parse(chunk16Bit, System.Globalization.NumberStyles.BinaryNumber);
 
-                this.StartProcess(
-                    new DynamicAddition
+                this.StartProcess
+                (
+                    frmTree.CreateDynamicAddition
                     (
-                        new Addition.WorkingMemoryInfo
-                        (
-                            new EnumerableChunk<INeuronChunk>
-                            (
-                                [
-                                    new NeuronChunk(precedingCarryOver_1.Single()),
-                                    new NeuronChunk(precedingCarryOver_0.Single())
-                                ]
-                            ),
-                            new OperandChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        new NeuronChunk(addend1_1.Single()),
-                                        new NeuronChunk(addend1_0.Single())
-                                    ]
-                                ),
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        .. addends[0].Select(a => a == '0' ? addend1_0.Single() : addend1_1.Single()).Reverse().Select(n => new NeuronChunk(n))
-                                    ]
-                                )
-                            ),
-                            new OperandChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        new NeuronChunk(addend2_1.Single()),
-                                        new NeuronChunk(addend2_0.Single())
-                                    ]
-                                ),
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        .. addends[1].Select(a => a == '0' ? addend2_0.Single() : addend2_1.Single()).Reverse().Select(n => new NeuronChunk(n))
-                                    ]
-                                )
-                            ),
-                            new ResultChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        new NeuronChunk(sum_1.Single()),
-                                        new NeuronChunk(sum_0.Single())
-                                    ]
-                                ),
-                                nameof(Addition.WorkingMemoryInfo.Sum)
-                            ),
-                            new ResultChunk
-                            (
-                                new EnumerableChunk<INeuronChunk>
-                                (
-                                    [
-                                        new NeuronChunk(carryOver_1.Single()),
-                                        new NeuronChunk(carryOver_0.Single())
-                                    ]
-                                ),
-                                nameof(Addition.WorkingMemoryInfo.CarryOver)
-                            )
-                        ),
+                        this.spikable.Network,
+                        int.Parse(addends[0], NumberStyles.BinaryNumber),
+                        int.Parse(addends[1], NumberStyles.BinaryNumber),
                         (a) =>
                         {
                             this.StopProcessing();
@@ -647,6 +566,122 @@ namespace ei8.Prototypes.HelloWorm
                     )
                 );
             }
+        }
+
+        internal static DynamicAddition CreateDynamicAddition
+        (
+            ReadOnlyNetwork network,
+            int addend1,
+            int addend2,
+            Action<DynamicAddition> completionCallback
+        )
+        {
+            network.TryGetByTag("Adder1.Addend1 = 1", out var addend1_1);
+            network.TryGetByTag("Adder1.Addend1 = 0", out var addend1_0);
+            network.TryGetByTag("Adder1.Addend2 = 1", out var addend2_1);
+            network.TryGetByTag("Adder1.Addend2 = 0", out var addend2_0);
+            network.TryGetByTag("Adder1.Sum = 1", out var sum_1);
+            network.TryGetByTag("Adder1.Sum = 0", out var sum_0);
+            network.TryGetByTag("Adder1.CarryOver = 1", out var carryOver_1);
+            network.TryGetByTag("Adder1.CarryOver = 0", out var carryOver_0);
+            network.TryGetByTag("Adder1.PrecedingCarryOver = 1", out var precedingCarryOver_1);
+            network.TryGetByTag("Adder1.PrecedingCarryOver = 0", out var precedingCarryOver_0);
+
+            ArgumentNullException.ThrowIfNull(addend1_1);
+            ArgumentNullException.ThrowIfNull(addend1_0);
+            ArgumentNullException.ThrowIfNull(addend2_1);
+            ArgumentNullException.ThrowIfNull(addend2_0);
+            ArgumentNullException.ThrowIfNull(sum_1);
+            ArgumentNullException.ThrowIfNull(sum_0);
+            ArgumentNullException.ThrowIfNull(carryOver_1);
+            ArgumentNullException.ThrowIfNull(carryOver_0);
+            ArgumentNullException.ThrowIfNull(precedingCarryOver_1);
+            ArgumentNullException.ThrowIfNull(precedingCarryOver_0);
+
+            return new 
+            (
+                new Addition.WorkingMemoryInfo
+                (
+                    new EnumerableChunk<INeuronChunk>
+                    (
+                        [
+                            new NeuronChunk(precedingCarryOver_1.Single()),
+                            new NeuronChunk(precedingCarryOver_0.Single())
+                        ]
+                    ),
+                    new OperandChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(addend1_1.Single()),
+                                new NeuronChunk(addend1_0.Single())
+                            ]
+                        ),
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                .. Convert.ToString(addend1, 2)
+                                    .Select
+                                    (
+                                        a => a == '0' ? 
+                                            addend1_0.Single() : 
+                                            addend1_1.Single()
+                                    )
+                                    .Reverse()
+                                    .Select(n => new NeuronChunk(n))
+                            ]
+                        )
+                    ),
+                    new OperandChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(addend2_1.Single()),
+                                new NeuronChunk(addend2_0.Single())
+                            ]
+                        ),
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                .. Convert.ToString(addend2, 2)
+                                    .Select
+                                    (
+                                        a => a == '0' ? 
+                                            addend2_0.Single() : 
+                                            addend2_1.Single()
+                                    )
+                                    .Reverse()
+                                    .Select(n => new NeuronChunk(n))
+                            ]
+                        )
+                    ),
+                    new ResultChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(sum_1.Single()),
+                                new NeuronChunk(sum_0.Single())
+                            ]
+                        ),
+                        nameof(Addition.WorkingMemoryInfo.Sum)
+                    ),
+                    new ResultChunk
+                    (
+                        new EnumerableChunk<INeuronChunk>
+                        (
+                            [
+                                new NeuronChunk(carryOver_1.Single()),
+                                new NeuronChunk(carryOver_0.Single())
+                            ]
+                        ),
+                        nameof(Addition.WorkingMemoryInfo.CarryOver)
+                    )
+                ),
+                completionCallback
+            );
         }
 
         private void dynamicMultiplicationToolStripMenuItem_Click(object sender, EventArgs e)

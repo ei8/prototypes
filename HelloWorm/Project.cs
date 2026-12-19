@@ -15,6 +15,8 @@ namespace ei8.Prototypes.HelloWorm
 
         public IEnumerable<IComponent> Components => components;
 
+        public IComposite? Parent { get; set; }
+
         public event NotifyCollectionChangedEventHandler? NotifyCollectionChanged;
 
         public void Add(IComponent component)
