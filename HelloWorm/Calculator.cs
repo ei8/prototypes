@@ -1,9 +1,9 @@
 ﻿using ei8.Cortex.Coding.d23;
 using ei8.Cortex.Coding.d23.Process;
 using ei8.Cortex.Coding.d23.Process.Operation;
+using neurUL.Common;
 using NLog;
 using System.Collections.Specialized;
-using System.ComponentModel;
 
 namespace ei8.Prototypes.HelloWorm
 {
@@ -31,6 +31,8 @@ namespace ei8.Prototypes.HelloWorm
             this.components = [];
 
             this.serviceProvider = serviceProvider;
+
+            this.TimerResolution = 500;
         }
 
         public void Add(IComponent component)
@@ -114,6 +116,27 @@ namespace ei8.Prototypes.HelloWorm
 
                                 var p = dm.WorkingMemory.Product.Value.Items.Select(c => c.Neuron);
                                 this.Result = int.Parse(string.Join(string.Empty, p.Reverse().Select(s => s.Tag.Last())), System.Globalization.NumberStyles.BinaryNumber);
+                            }
+                        );
+                    break;
+                case OperationValue.Division:
+                    this.process =
+                        frmTree.CreateDynamicDivision
+                        (
+                            this.Spikable.Network,
+                            this.Operand1.Value,
+                            this.Operand2.Value,
+                            (dm) =>
+                            {
+                                this.Stop();
+
+                                var quotient = dm.WorkingMemory.Quotient.Value.Items.Select(s => s.Neuron.Tag[^1].ToString());
+                                this.Result = int.Parse(string.Join(string.Empty, quotient), System.Globalization.NumberStyles.BinaryNumber);
+
+                                ArgumentNullException.ThrowIfNull(dm.WorkingMemory.CurrentDividend);
+
+                                var remainder = dm.WorkingMemory.CurrentDividend.Items.Reverse().Select(s => s.Neuron.Tag[^1].ToString());
+                                this.Result2 = int.Parse(string.Join(string.Empty, remainder), System.Globalization.NumberStyles.BinaryNumber);
                             }
                         );
                     break;

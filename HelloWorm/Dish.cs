@@ -300,20 +300,6 @@ namespace ei8.Prototypes.HelloWorm
         public bool ShowFocus { get; set; }
 
         [Category(nameof(Constants.PropertyCategory.Time))]
-        public int TimerResolution
-        {
-            get;
-            set
-            {
-                if (field != value)
-                {
-                    field = value;
-                    this.OnPropertyChanged();
-                }
-            }
-        }
-
-        [Category(nameof(Constants.PropertyCategory.Time))]
         public int EmissionInterval { get; set; }
         public required IComposite? Parent { get; set; }
     }

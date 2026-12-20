@@ -6,7 +6,6 @@ using ei8.Cortex.Coding.d23.Math.TruthTables;
 using ei8.Cortex.Coding.Mirrors;
 using ei8.Cortex.Coding.Model.Reflection;
 using Microsoft.Extensions.DependencyInjection;
-using neurUL.Common.Domain.Model;
 using NLog;
 using System.ComponentModel;
 using System.ComponentModel.Design;
@@ -93,12 +92,30 @@ namespace ei8.Prototypes.HelloWorm
 
             if (this.selectionService.PrimarySelection is INotifyPropertyChanged t)
             {
-                t.PropertyChanged += this.T_PropertyChanged;
+                if (t is ITemporal)
+                {
+                    t.PropertyChanged += this.Temporal_PropertyChanged;
+                }
             }
             this.UpdateTemporalToolbar();
         }
 
-        private void T_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        private void SelectionService_SelectionChanging(object? sender, EventArgs e)
+        {
+            if (this.selectionService.PrimarySelection is Dish d)
+                d.NotifyCollectionChanged -= this.Dish_NotifyCollectionChanged;
+
+            if (this.selectionService.PrimarySelection is INotifyPropertyChanged t)
+            {
+                if (t is ITemporal)
+                {
+                    t.PropertyChanged -= this.Temporal_PropertyChanged;
+                }
+            }
+            this.UpdateTemporalToolbar();
+        }
+
+        private void Temporal_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
             switch (e.PropertyName)
             {
@@ -110,29 +127,33 @@ namespace ei8.Prototypes.HelloWorm
             }
         }
 
+        private void txtTimerResolution_Validating(object sender, CancelEventArgs e)
+        {
+            e.Cancel = !int.TryParse(this.txtTimerResolution.Text, out _);
+        }
+
+        private void txtTimerResolution_Validated(object sender, EventArgs e)
+        {
+            if (this.selectionService.PrimarySelection is ITemporal t)
+                t.TimerResolution = int.Parse(this.txtTimerResolution.Text);
+        }
+
         private void UpdateTemporalToolbar()
         {
-            if (this.selectionService.PrimarySelection is ITemporalProcess t)
+            if (this.selectionService.PrimarySelection is ITemporal t)
             {
                 this.tsbTemporalPlay.Enabled = t.CanPlay;
                 this.tsbTemporalStop.Enabled = t.CanStop;
+                this.txtTimerResolution.Text = t.TimerResolution.ToString();
+                this.txtTimerResolution.Enabled = true;
             }
             else
             {
                 this.tsbTemporalPlay.Enabled =
                     this.tsbTemporalStop.Enabled =
                     false;
-            }
-        }
-
-        private void SelectionService_SelectionChanging(object? sender, EventArgs e)
-        {
-            if (this.selectionService.PrimarySelection is Dish d)
-                d.NotifyCollectionChanged -= this.Dish_NotifyCollectionChanged;
-
-            if (this.selectionService.PrimarySelection is INotifyPropertyChanged t)
-            {
-                t.PropertyChanged -= this.T_PropertyChanged;
+                this.txtTimerResolution.Text = string.Empty;
+                this.txtTimerResolution.Enabled = false;
             }
         }
 
@@ -151,13 +172,13 @@ namespace ei8.Prototypes.HelloWorm
 
         private void tsbTemporalPlay_Click(object sender, EventArgs e)
         {
-            if (this.selectionService.PrimarySelection is ITemporalProcess t)
+            if (this.selectionService.PrimarySelection is ITemporal t)
                 t.Play();
         }
 
         private void tsbTemporalStop_Click(object sender, EventArgs e)
         {
-            if (this.selectionService.PrimarySelection is ITemporalProcess t)
+            if (this.selectionService.PrimarySelection is ITemporal t)
                 t.Stop();
         }
 
@@ -539,7 +560,7 @@ namespace ei8.Prototypes.HelloWorm
             where TForm : notnull, DockContent, IComponentForm<TComp>
             where TComp : IComponent, INamed
         {
-            var form = 
+            var form =
                 this.dockPanel1.Contents.OfType<TForm>().SingleOrDefault(dc => dc.Text == component.Name);
 
             if (form == null)
@@ -575,7 +596,7 @@ namespace ei8.Prototypes.HelloWorm
             string adderPrefix = nameof(Adder) + 1;
             if
             (
-                #region Adder
+            #region Adder
                 BinaryNeuronParameter.TryCreate(out var precedingCarryOver, adderPrefix) &&
                 Adder.TryCreate
                 (
@@ -588,8 +609,8 @@ namespace ei8.Prototypes.HelloWorm
                     new(),
                     parameterExpression: adderPrefix
                 ) &&
-                #endregion
-                #region Subtractor
+            #endregion
+            #region Subtractor
                 BinaryNeuronParameter.TryCreate(out var precedingBorrow, subtractorPrefix) &&
                 Subtractor.TryCreate
                 (
@@ -602,8 +623,8 @@ namespace ei8.Prototypes.HelloWorm
                     new(),
                     parameterExpression: subtractorPrefix
                 ) &&
-                #endregion
-                #region Multiplier
+            #endregion
+            #region Multiplier
                 Multiplier.TryCreate
                 (
                     out var multiplier,
@@ -618,8 +639,8 @@ namespace ei8.Prototypes.HelloWorm
                     adder,
                     nameof(DynamicMultiplier) + 1
                 ) &&
-                #endregion
-                #region Divider
+            #endregion
+            #region Divider
                 Divider.TryCreate
                 (
                     out var divider,
@@ -647,7 +668,7 @@ namespace ei8.Prototypes.HelloWorm
                     subtractor,
                     nameof(DynamicDivider) + 1
                 )
-                #endregion
+            #endregion
             )
             {
                 net.AddReplaceItems

@@ -146,11 +146,10 @@
   </data>
   <data name="mnuProjectAddCalculator.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPCAYAAAA71pVKAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAACOSURBVDhPzZIxDsIwDEVzE6RunRmYOnXo3pmZO8Ed4Dic
-        p/8VW4qU2gjRoV96suLvH2dI2UujeIh7Aj5zjTAHqxHuN6J5E+f19BHD0ItJ4Kfhq+ACmA0PpmE2+NAW
-        +GH4JLZCTifCMAM8+yV4dl3p46fhp3jbua70v4bZ5AN1pX/QzRerEe43+utv/6hSFk9aQtD64z0zAAAA
-        AElFTkSuQmCC
+        iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPCAYAAAA71pVKAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
+        DQAACw0B7QfALAAAAI5JREFUOE/NkjEOwjAMRXMTpG6dGZg6dejemZk7wR3gOJyn/xVbipTaCNGhX3qy
+        4u8fZ0jZS6N4iHsCPnONMAerEe43onkT5/X0EcPQi0ngp+Gr4AKYDQ+mYTb40Bb4YfgktkJOJ8IwAzz7
+        JXh2Xenjp+GneNu5rvS/htnkA3Wlf9DNF6sR7jf662//qFIWT1pC0PrjPTMAAAAASUVORK5CYII=
 </value>
   </data>
   <data name="mnuTimePlay.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
@@ -183,8 +182,8 @@
   <data name="tsbTemporalStop.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPCAYAAAA71pVKAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABISURBVDhPYxgc4Nd6Fttf65lngfDPdawxIDEQDRMDyYMV
-        YgO/1rOm/drA+h+MgYohYkBNcDHWNLBCbGBU80jRTEEKoyNgYAAAcmLQxQSdgHQAAAAASUVORK5CYII=
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAzSURBVDhPYxgFDAxXo6P3PcjKOoeOQeJQJbgBSOH3/v7/
+        6BgkDlWCG4xEzRSF9rAHDAwAkaqIQZwzfbkAAAAASUVORK5CYII=
 </value>
   </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

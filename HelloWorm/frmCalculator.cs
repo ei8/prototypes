@@ -59,7 +59,10 @@ namespace ei8.Prototypes.HelloWorm
 
             switch (e.PropertyName)
             {
-                case nameof(TypedComponent.IsPlaying):
+                case nameof(Calculator.TimerResolution):
+                    this.timer1.Interval = calculator.TimerResolution;
+                    break;
+                case nameof(Calculator.IsPlaying):
                     if (calculator.IsPlaying)
                         this.timer1.Start();
                     else
@@ -100,54 +103,58 @@ namespace ei8.Prototypes.HelloWorm
                 {
                     field?.PropertyChanged -= this.calculator_PropertyChanged;
                     field = value;
-                    field?.PropertyChanged += this.calculator_PropertyChanged;
                     
-                    this.txtOperand1.DataBindings.Add
-                    (
-                        nameof(TextBox.Text),
-                        field,
-                        nameof(Calculator.Operand1),
-                        true,
-                        DataSourceUpdateMode.OnPropertyChanged
-                    );
-
-                    this.txtOperand2.DataBindings.Add
-                    (
-                        nameof(TextBox.Text),
-                        field,
-                        nameof(Calculator.Operand2),
-                        true,
-                        DataSourceUpdateMode.OnPropertyChanged
-                    );
-
-                    this.resultBindingSource = new()
-                    {
-                        DataSource = this.TypedComponent
-                    };
-                    this.txtResult.DataBindings.Add
-                    (
-                        nameof(TextBox.Text),
-                        this.resultBindingSource,
-                        nameof(Calculator.Result),
-                        true,
-                        DataSourceUpdateMode.OnPropertyChanged
-                    );
-
-                    this.result2BindingSource = new()
-                    {
-                        DataSource = this.TypedComponent
-                    };
-                    this.txtResult2.DataBindings.Add
-                    (
-                        nameof(TextBox.Text),
-                        this.result2BindingSource,
-                        nameof(Calculator.Result2),
-                        true,
-                        DataSourceUpdateMode.OnPropertyChanged
-                    );
 
                     if (field != null)
                     {
+                        this.timer1.Interval = field.TimerResolution;
+
+                        field.PropertyChanged += this.calculator_PropertyChanged;
+
+                        this.txtOperand1.DataBindings.Add
+                        (
+                            nameof(TextBox.Text),
+                            field,
+                            nameof(Calculator.Operand1),
+                            true,
+                            DataSourceUpdateMode.OnPropertyChanged
+                        );
+
+                        this.txtOperand2.DataBindings.Add
+                        (
+                            nameof(TextBox.Text),
+                            field,
+                            nameof(Calculator.Operand2),
+                            true,
+                            DataSourceUpdateMode.OnPropertyChanged
+                        );
+
+                        this.resultBindingSource = new()
+                        {
+                            DataSource = this.TypedComponent
+                        };
+                        this.txtResult.DataBindings.Add
+                        (
+                            nameof(TextBox.Text),
+                            this.resultBindingSource,
+                            nameof(Calculator.Result),
+                            true,
+                            DataSourceUpdateMode.OnPropertyChanged
+                        );
+
+                        this.result2BindingSource = new()
+                        {
+                            DataSource = this.TypedComponent
+                        };
+                        this.txtResult2.DataBindings.Add
+                        (
+                            nameof(TextBox.Text),
+                            this.result2BindingSource,
+                            nameof(Calculator.Result2),
+                            true,
+                            DataSourceUpdateMode.OnPropertyChanged
+                        );
+
                         frmCalculator.AddRadioCheckedBinding
                         (
                             this.rdoAdd,

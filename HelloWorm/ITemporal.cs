@@ -10,6 +10,8 @@ namespace ei8.Prototypes.HelloWorm
 
         bool IsPlaying { get; }
 
+        int TimerResolution { get; set; }
+
         void Play();
 
         void Stop();

@@ -69,6 +69,7 @@
             this.helpToolStripMenuItem = new ToolStripMenuItem();
             this.aboutHelloWormToolStripMenuItem = new ToolStripMenuItem();
             this.tsTemporal = new ToolStrip();
+            this.txtTimerResolution = new ToolStripTextBox();
             this.tsbTemporalPlay = new ToolStripButton();
             this.tsbTemporalStop = new ToolStripButton();
             this.statusStrip1.SuspendLayout();
@@ -252,7 +253,7 @@
             // 
             this.mnuProjectAddDish.Image = (Image)resources.GetObject("mnuProjectAddDish.Image");
             this.mnuProjectAddDish.Name = "mnuProjectAddDish";
-            this.mnuProjectAddDish.Size = new Size(180, 22);
+            this.mnuProjectAddDish.Size = new Size(153, 22);
             this.mnuProjectAddDish.Text = "Add &Dish";
             this.mnuProjectAddDish.Click += this.mnuProjectAddDish_Click;
             // 
@@ -260,19 +261,19 @@
             // 
             this.mnuProjectAddCalculator.Image = (Image)resources.GetObject("mnuProjectAddCalculator.Image");
             this.mnuProjectAddCalculator.Name = "mnuProjectAddCalculator";
-            this.mnuProjectAddCalculator.Size = new Size(180, 22);
+            this.mnuProjectAddCalculator.Size = new Size(153, 22);
             this.mnuProjectAddCalculator.Text = "Add &Calculator";
             this.mnuProjectAddCalculator.Click += this.mnuProjectAddCalculator_Click;
             // 
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new Size(177, 6);
+            this.toolStripSeparator1.Size = new Size(150, 6);
             // 
             // mnuProjectSettings
             // 
             this.mnuProjectSettings.Name = "mnuProjectSettings";
-            this.mnuProjectSettings.Size = new Size(180, 22);
+            this.mnuProjectSettings.Size = new Size(153, 22);
             this.mnuProjectSettings.Text = "&Settings";
             this.mnuProjectSettings.Click += this.mnuProjectSettings_Click;
             // 
@@ -374,11 +375,20 @@
             // tsTemporal
             // 
             this.tsTemporal.Dock = DockStyle.None;
-            this.tsTemporal.Items.AddRange(new ToolStripItem[] { this.tsbTemporalPlay, this.tsbTemporalStop });
+            this.tsTemporal.Items.AddRange(new ToolStripItem[] { this.txtTimerResolution, this.tsbTemporalPlay, this.tsbTemporalStop });
             this.tsTemporal.Location = new Point(3, 24);
             this.tsTemporal.Name = "tsTemporal";
-            this.tsTemporal.Size = new Size(58, 25);
+            this.tsTemporal.Size = new Size(191, 25);
             this.tsTemporal.TabIndex = 7;
+            // 
+            // txtTimerResolution
+            // 
+            this.txtTimerResolution.MaxLength = 4;
+            this.txtTimerResolution.Name = "txtTimerResolution";
+            this.txtTimerResolution.Size = new Size(100, 25);
+            this.txtTimerResolution.TextBoxTextAlign = HorizontalAlignment.Right;
+            this.txtTimerResolution.Validating += this.txtTimerResolution_Validating;
+            this.txtTimerResolution.Validated += this.txtTimerResolution_Validated;
             // 
             // tsbTemporalPlay
             // 
@@ -472,5 +482,6 @@
         private ToolStripMenuItem mnuWindowMoveToPreviousDocumentGroup;
         private ToolStripMenuItem mnuWindowCloseDocumentTab;
         private ToolStripMenuItem mnuProjectAddCalculator;
+        private ToolStripTextBox txtTimerResolution;
     }
 }

@@ -72,8 +72,9 @@ namespace ei8.Prototypes.HelloWorm
 
                     if (this.dishPanel.Dish != null)
                     {
-                        this.dishPanel.Dish.PropertyChanged += this.Dish_PropertyChanged;
                         this.timer1.Interval = this.dishPanel.Dish.TimerResolution;
+
+                        this.dishPanel.Dish.PropertyChanged += this.Dish_PropertyChanged;
                     }
 
                     this.dishPanel.Invalidate();

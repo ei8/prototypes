@@ -48,5 +48,18 @@ namespace ei8.Prototypes.HelloWorm
                 }
             }
         }
+
+        public int TimerResolution
+        {
+            get;
+            set
+            {
+                if (field != value)
+                {
+                    field = value;
+                    this.OnPropertyChanged();
+                }
+            }
+        }
     }
 }
