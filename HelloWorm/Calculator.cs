@@ -56,12 +56,11 @@ namespace ei8.Prototypes.HelloWorm
             if (this.IsPlaying)
                 throw new InvalidOperationException("Cannot 'Clear' while Calculator is in progress (IsPlayng = true).");
 
-            this.Operand1 = 
-                this.Operand2 = 
-                this.Result = 
-                this.Result2 =
-                null;
+            this.Operand1 = this.Operand2 = null;
+            this.ClearResults();
         }
+
+        private void ClearResults() => this.UpdateResults(null);
 
         public override void Play()
         {
@@ -83,7 +82,7 @@ namespace ei8.Prototypes.HelloWorm
                                 this.Stop();
 
                                 var s = Addition.WorkingMemoryInfo.GetResultNeurons(p.WorkingMemory);
-                                this.Result = int.Parse(string.Join(string.Empty, s.Reverse().Select(s => s.Tag.Last())), System.Globalization.NumberStyles.BinaryNumber);
+                                this.UpdateResults(int.Parse(string.Join(string.Empty, s.Reverse().Select(s => s.Tag.Last())), System.Globalization.NumberStyles.BinaryNumber));
                             }
                         );
                     break;
@@ -99,7 +98,7 @@ namespace ei8.Prototypes.HelloWorm
                                 this.Stop();
 
                                 var s = Subtraction.WorkingMemoryInfo.GetResultNeurons(p.WorkingMemory);
-                                this.Result = int.Parse(string.Join(string.Empty, s.Reverse().Select(s => s.Tag.Last())), System.Globalization.NumberStyles.BinaryNumber);
+                                this.UpdateResults(int.Parse(string.Join(string.Empty, s.Reverse().Select(s => s.Tag.Last())), System.Globalization.NumberStyles.BinaryNumber));
                             }
                         );
                     break;
@@ -115,7 +114,8 @@ namespace ei8.Prototypes.HelloWorm
                                 this.Stop();
 
                                 var p = dm.WorkingMemory.Product.Value.Items.Select(c => c.Neuron);
-                                this.Result = int.Parse(string.Join(string.Empty, p.Reverse().Select(s => s.Tag.Last())), System.Globalization.NumberStyles.BinaryNumber);
+
+                                this.UpdateResults(int.Parse(string.Join(string.Empty, p.Reverse().Select(s => s.Tag.Last())), System.Globalization.NumberStyles.BinaryNumber));
                             }
                         );
                     break;
@@ -128,22 +128,38 @@ namespace ei8.Prototypes.HelloWorm
                             this.Operand2.Value,
                             (dm) =>
                             {
+                                ArgumentNullException.ThrowIfNull(dm.WorkingMemory.CurrentDividend);
+
                                 this.Stop();
 
                                 var quotient = dm.WorkingMemory.Quotient.Value.Items.Select(s => s.Neuron.Tag[^1].ToString());
-                                this.Result = int.Parse(string.Join(string.Empty, quotient), System.Globalization.NumberStyles.BinaryNumber);
-
-                                ArgumentNullException.ThrowIfNull(dm.WorkingMemory.CurrentDividend);
-
                                 var remainder = dm.WorkingMemory.CurrentDividend.Items.Reverse().Select(s => s.Neuron.Tag[^1].ToString());
-                                this.Result2 = int.Parse(string.Join(string.Empty, remainder), System.Globalization.NumberStyles.BinaryNumber);
+
+                                this.UpdateResults
+                                (
+                                    int.Parse(string.Join(string.Empty, quotient), System.Globalization.NumberStyles.BinaryNumber),
+                                    int.Parse(string.Join(string.Empty, remainder), System.Globalization.NumberStyles.BinaryNumber)
+                                );
                             }
                         );
                     break;
             }
 
             if (this.process != null)
+            {
+                this.ClearResults();
                 base.Play();
+            }
+        }
+
+        private void UpdateResults
+        (
+            int? result1,
+            int? result2 = null
+        )
+        {
+            this.Result = result1;
+            this.Result2 = result2;
         }
 
         public override void ProcessTick()
